@@ -47,11 +47,3 @@ Run database migrations:
 ```sh
 php artisan migrate
 ```
-
-## Running tests
-
-To run the Ping CRM tests, run:
-
-```
-phpunit
-```
