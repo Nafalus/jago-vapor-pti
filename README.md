@@ -1,7 +1,7 @@
 
 # INERTIA-LARAVEL-REACT
 
-A demo application to illustrate how Inertia.js works with laravel and vue.js.
+A demo application to illustrate how Inertia.js works with laravel and react.js
 
 ## Installation
 
