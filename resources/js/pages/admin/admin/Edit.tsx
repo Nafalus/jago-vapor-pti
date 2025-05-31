@@ -53,8 +53,6 @@ const Edit: React.FC<EditProps> = ({ admin }) => {
 
     const submit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-
-        // Buat objek tanpa password jika password kosong
         const { password, password_confirmation, ...rest } = data;
         const submitData = password ? data : rest;
 

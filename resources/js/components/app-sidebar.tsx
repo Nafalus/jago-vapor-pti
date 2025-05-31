@@ -17,7 +17,7 @@ import AppLogo from './app-logo';
 const mainNavItems: NavItem[] = [
     {
         title: 'Dashboard',
-        href: '/dashboard',
+        href: '/admin/dashboard',
         icon: LayoutGrid,
     },
     {
@@ -33,6 +33,23 @@ const mainNavItems: NavItem[] = [
                 title: 'Admin',
                 href: '/admin/admin-user',
                 icon: User,
+            },
+        ],
+        href: ''
+    },
+    {
+        title: 'Product',
+        icon: Box,
+        children: [
+            {
+                title: 'Category Product',
+                href: '/admin/category-product',
+                icon: Tags,
+            },
+            {
+                title: 'Product',
+                href: '/admin/product',
+                icon: Package,
             },
         ],
         href: ''

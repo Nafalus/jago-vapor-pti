@@ -1,8 +1,9 @@
 import AppLogoIcon from '@/components/app-logo-icon';
-import { type SharedData } from '@/types';
+import { PageProps, type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
-import { type PropsWithChildren } from 'react';
-
+import { useEffect, type PropsWithChildren } from 'react';
+import { toast } from 'react-toastify';
+import Toastify from '@/components/Toastify';
 interface AuthLayoutProps {
     title?: string;
     description?: string;
@@ -10,7 +11,32 @@ interface AuthLayoutProps {
 
 export default function AuthSplitLayout({ children, title, description }: PropsWithChildren<AuthLayoutProps>) {
     const { name, quote } = usePage<SharedData>().props;
-
+    const { flash } = usePage<PageProps>().props;
+    useEffect(() => {
+        if (flash && flash?.error) {
+            toast.error(flash.error, {
+                position: "top-right",
+                autoClose: 5000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: "dark",
+            });
+        } else if (flash && flash?.success) {
+            toast.success(flash.success, {
+                position: "top-right",
+                autoClose: 5000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: "dark",
+            });
+        }
+    }, [flash]);
     return (
         <div className="relative grid h-dvh flex-col items-center justify-center px-8 sm:px-0 lg:max-w-none lg:grid-cols-2 lg:px-0">
             <div className="bg-muted relative hidden h-full flex-col p-10 text-white lg:flex dark:border-r">
@@ -19,6 +45,8 @@ export default function AuthSplitLayout({ children, title, description }: PropsW
                     <AppLogoIcon className="mr-2 size-8 fill-current text-white" />
                     {name}
                 </Link>
+                {flash?.success && <Toastify />}
+                {flash?.error && <Toastify />}
                 {quote && (
                     <div className="relative z-20 mt-auto">
                         <blockquote className="space-y-2">

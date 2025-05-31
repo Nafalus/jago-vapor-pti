@@ -47,11 +47,11 @@ class AuthenticatedSessionController extends Controller
 
             switch ($user->category_id) {
                 case 1:
-                    return redirect()->intended(route('dashboard'))->with('success', 'Login Berhasil');
+                    return redirect()->intended(route('admin.dashboard'))->with('success', 'Login Berhasil');
                 case 2:
-                    return redirect()->intended(route('dashboard'))->with('success', 'Login Berhasil');
+                    return redirect()->intended(route('admin.dashboard'))->with('success', 'Login Berhasil');
                 case 3:
-                    return redirect()->intended(route('dashboard'))->with('success', 'Login Berhasil');
+                    return redirect()->intended(route('home'))->with('success', 'Login Berhasil');
                 default:
                     Auth::logout();
                     return redirect()->back()->with('errors', 'Akun Anda tidak memiliki akses.');

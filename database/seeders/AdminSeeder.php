@@ -21,7 +21,6 @@ class AdminSeeder extends Seeder
             'email' => 'admin@gmail.com',
             'password' => Hash::make('123'),
             'category_id' => 1,
-            // Tanpa image, phone, address
         ]);
 
         // Pegawai
@@ -31,7 +30,6 @@ class AdminSeeder extends Seeder
             'email' => 'pegawai@gmail.com',
             'password' => Hash::make('123'),
             'category_id' => 2,
-            // Tanpa image, phone, address
         ]);
 
         // Pelanggan

@@ -14,11 +14,11 @@ interface Props {
 
 const Index = ({ admins, categories }: Props) => {
     const [defaultValueTabs, setDefaultValueTabs] = useState(() => {
-        return localStorage.getItem("defaultCategoryProduct") || "tableCategoryAdmin";
+        return localStorage.getItem("defaultAdmin") || "tableAdmin";
     });
 
     useEffect(() => {
-        localStorage.setItem("defaultCategoryProduct", defaultValueTabs);
+        localStorage.setItem("defaultAdmin", defaultValueTabs);
     }, [defaultValueTabs]);
 
     return (
@@ -29,22 +29,22 @@ const Index = ({ admins, categories }: Props) => {
                 <Tabs defaultValue={defaultValueTabs} className="mt-6">
                     <TabsList>
                         <TabsTrigger
-                            value="tableCategoryAdmin"
-                            onClick={() => setDefaultValueTabs("tableCategoryAdmin")}
+                            value="tableAdmin"
+                            onClick={() => setDefaultValueTabs("tableAdmin")}
                         >
                             Tabel
                         </TabsTrigger>
                         <TabsTrigger
-                            value="addCategoryAdmin"
-                            onClick={() => setDefaultValueTabs("addCategoryAdmin")}
+                            value="addAdmin"
+                            onClick={() => setDefaultValueTabs("addAdmin")}
                         >
                             Tambah
                         </TabsTrigger>
                     </TabsList>
-                    <TabsContent value="addCategoryAdmin">
+                    <TabsContent value="addAdmin">
                         <Create />
                     </TabsContent>
-                    <TabsContent value="tableCategoryAdmin">
+                    <TabsContent value="tableAdmin">
                         <DataTableCustom data={admins} columns={columns} />
                     </TabsContent>
                 </Tabs>

@@ -36,16 +36,22 @@ export interface SharedData {
 export interface CategoryAdmin {
     id: number;
     name: string;
-    [key: string]: unknown; // This allows for additional properties...
+    [key: string]: unknown;
+}
+
+export interface CategoryProduct {
+    id: number;
+    name: string;
+    [key: string]: unknown;
 }
 
 export interface AdminUser {
-  id: number;
-  name: string;
-  username: string;
-  email: string;
-  category_id: number;
-  category_admin?: CategoryAdmin; // properti relasi
+    id: number;
+    name: string;
+    username: string;
+    email: string;
+    category_id: number;
+    category_admin?: CategoryAdmin; // properti relasi
 }
 
 export interface User {
@@ -73,24 +79,14 @@ export interface Products {
     name: string;
     description: string;
     image: string | null;
-    thickness: string;
-    range: number;
     slug: string;
-    pcs?: number;
     price: number;
-    has_colors: boolean;
-    has_mockups: boolean;
-    price_per_square_meter?: number;
-    width?: number;
-    height?: number;
-    type: string;
-    sub_product_category_id: string;
+    stock: number;
     deleted_at: null | string;
     created_at: string;
     updated_at: string;
-    imageColorState: ProductColor;
-    sub_product_category: SubProductCategory;
-    product_colors?: ProductColor[];
+    [key: string]: unknown;
+    category_product?: CategoryProduct
 }
 
 export type PageProps<
@@ -105,5 +101,5 @@ export type PageProps<
     };
     errors: Record<string, string>;
     categories: Category[];
-    contact: ContactCenter;
+    categoriesProduct: CategoryProduct[];
 };
