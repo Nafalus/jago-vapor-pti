@@ -2,6 +2,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import Navbar from '@/components/user/Navbar';
 import Footer from '@/components/user/Footer';
 import { Products } from '@/types';
+import { FormatRupiah } from '@arismun/format-rupiah';
 
 interface ShowProps {
     product: Products;
@@ -34,14 +35,17 @@ export default function Show({ product, isGuest }: ShowProps) {
                         </div>
                     </div>
 
-                    {/* Detail Produk */}
                     <div className="md:col-span-7 flex flex-col justify-between">
                         <div>
                             <h1 className="text-2xl md:text-3xl font-bold mb-3 text-white">{product.name}</h1>
 
                             <div className="flex items-center gap-2 mb-4">
+                                <div className="flex items-center gap-4 mb-3 mt-4">
+                                    <span className="text-xs px-2 py-1 bg-blue-900 text-blue-200 rounded">Stok: {product.stock}</span>
+                                </div>
+
                                 <span className="text-2xl font-bold text-green-400">
-                                    Rp {product.price.toLocaleString()}
+                                    <FormatRupiah value={product.price}/>
                                 </span>
                                 <span className="text-xs px-2 py-1 bg-yellow-400 text-black rounded-md font-semibold">
                                     Diskon

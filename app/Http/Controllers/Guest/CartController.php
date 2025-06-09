@@ -44,9 +44,17 @@ class CartController extends Controller
         $userId = Auth::id();
         $productId = $request->product_id;
 
+        $product = \App\Models\Product::findOrFail($productId);
+
         $existingCart = Cart::where('user_id', $userId)
             ->where('product_id', $productId)
             ->first();
+
+        $nextQty = $existingCart ? $existingCart->quantity + 1 : 1;
+
+        if ($nextQty > $product->stock) {
+            return back()->with('error', 'Stock produk tidak cukup!');
+        }
 
         if ($existingCart) {
             $existingCart->increment('quantity');
