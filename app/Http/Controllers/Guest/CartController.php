@@ -90,8 +90,19 @@ class CartController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $cart = Cart::where('id', $id)->where('user_id', Auth::id())->firstOrFail();
-        $cart->update(['quantity' => $request->input('quantity')]);
+        $cart = Cart::where('id', $id)
+            ->where('user_id', Auth::id())
+            ->firstOrFail();
+
+        $newQuantity = $request->input('quantity');
+        $product = $cart->product;
+
+        if ($product && $newQuantity > $product->stock) {
+            return back()->with('error', 'Stock produk tidak cukup!');
+        }
+
+        $cart->update(['quantity' => $newQuantity]);
+
         return back();
     }
 
