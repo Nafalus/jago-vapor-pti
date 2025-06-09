@@ -1,13 +1,18 @@
 import Hero1 from "@/components/Hero1";
 import Footer from '@/components/user/Footer';
 import Navbar from '@/components/user/Navbar';
-import { type SharedData } from '@/types';
+import { Products, type SharedData } from '@/types';
 import { Head, Link, usePage } from '@inertiajs/react';
 import Vapor from '../../../public/Logo/vapor3.png';
+import { About3 } from "@/components/about3";
+import { Blog7 } from "@/components/blog7";
 
-export default function Welcome() {
-    const { auth } = usePage<SharedData>().props;
+interface WelcomeProps {
+    product: Products[];
+}
 
+export default function Welcome({ product }: WelcomeProps) {
+    console.log(product)
     return (
         <>
             <Head title="Welcome">
@@ -22,6 +27,20 @@ export default function Welcome() {
                         src: Vapor,
                         alt: "Hero section demo image showing interface components"
                     }} />
+                <div className="p-10">
+                    <Blog7
+                        tagline="Produk Terlaris"
+                        heading="Produk Terlaris"
+                        description="Lihat produk-produk unggulan pilihan pelanggan kami."
+                        buttonText="Lihat Semua Produk"
+                        buttonUrl="/produk"
+                        posts={product}
+                    />
+                </div>
+                <div className="p-10">
+
+                    <About3 />
+                </div>
             </div>
             <Footer />
         </>

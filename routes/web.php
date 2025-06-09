@@ -4,12 +4,22 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\CategoryAdminController;
 use App\Http\Controllers\Admin\CategoryProductController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Guest\CartController;
+use App\Http\Controllers\Guest\GuestController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/', function () {
-    return Inertia::render('welcome');
-})->name('home');
+Route::get('/', [GuestController::class, 'index'])->name('home');
+Route::get('/produk', [GuestController::class, 'product'])->name('product.index');
+Route::get('/produk/{slug}', [GuestController::class, 'show'])->name('product.show');
+
+
+Route::post('/cart', [CartController::class, 'store'])->middleware('auth')->name('cart.store');
+Route::get('/cart', [CartController::class, 'index'])->name('cart.index')->middleware('auth');
+Route::delete('/cart/{id}', [CartController::class, 'destroy'])->name('cart.destroy')->middleware('auth');
+Route::put('/cart/{id}', [CartController::class, 'update'])->name('cart.update');
+// Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+// return Inertia::render('welcome');)->name('home');
 
 Route::middleware(['auth', 'CekCategory:1'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('dashboard', function () {

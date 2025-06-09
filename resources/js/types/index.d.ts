@@ -42,7 +42,19 @@ export interface CategoryAdmin {
 export interface CategoryProduct {
     id: number;
     name: string;
+    slug: string;
     [key: string]: unknown;
+}
+
+interface CartItem {
+    id: number;
+    quantity: number;
+    product: {
+        id: number;
+        name: string;
+        price: number;
+        image: string | null;
+    };
 }
 
 export interface AdminUser {
@@ -66,7 +78,7 @@ export interface User {
 }
 
 export interface Collaboration {
-    id: string;
+    id: number;
     name: string;
     image: string;
     deleted_at: null | string;
@@ -75,7 +87,7 @@ export interface Collaboration {
 }
 
 export interface Products {
-    id: string;
+    id: number;
     name: string;
     description: string;
     image: string | null;
@@ -102,4 +114,5 @@ export type PageProps<
     errors: Record<string, string>;
     categories: Category[];
     categoriesProduct: CategoryProduct[];
+    cartCount: number;
 };

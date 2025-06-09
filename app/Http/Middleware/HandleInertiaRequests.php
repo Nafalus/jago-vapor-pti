@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Cart;
 use App\Models\CategoryProduct;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
@@ -57,6 +58,7 @@ class HandleInertiaRequests extends Middleware
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
             'categoriesProduct' => fn () => CategoryProduct::orderBy('name', 'asc')->get(),
+            'cartCount' => fn () => $request->user() ? Cart::where('user_id', $request->user()->id)->count() : 0,
         ];
     }
 }
