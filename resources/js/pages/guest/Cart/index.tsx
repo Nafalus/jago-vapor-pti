@@ -65,7 +65,7 @@ export default function Cart({ carts }: Props) {
 
     const handleCheckout = () => {
         if (selectedIds.length === 0) return;
-        router.post(route('checkout.store'), { cart_ids: selectedIds });
+        router.get(route('checkout.page', { cart_ids: selectedIds.join(',') }));
     };
 
     return (

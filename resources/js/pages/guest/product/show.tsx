@@ -21,10 +21,9 @@ export default function Show({ product, isGuest }: ShowProps) {
             <Head title={product.name} />
             <Navbar />
 
-            <div className="pt-28 pb-10 px-4 bg-[#0c0c0c] min-h-screen text-white">
-                <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 bg-[#1a1a1a] rounded-2xl shadow-2xl p-6">
+            <div className="pt-28 pb-10 px-4 bg-[#222222] min-h-screen text-white">
+                <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 bg-[#070707] rounded-2xl shadow-2xl p-6">
 
-                    {/* Gambar Produk */}
                     <div className="md:col-span-5">
                         <div className="w-full h-[360px] rounded-lg border border-gray-700 overflow-hidden bg-black">
                             <img

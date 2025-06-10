@@ -5,7 +5,7 @@ import { PageProps } from "@/types";
 const Footer = () => {
     const { contact } = usePage<PageProps>().props;
     return (
-        <footer className=" w-full items-center bg-black/[0.98] flex flex-col gap-2 lg:pt-16">
+        <footer className=" w-full items-center bg-[#222222] flex flex-col gap-2 lg:pt-16">
             <img src={Logo} className="w-32" alt="" />
             <div className="flex font-semibold text-white gap-5 mt-2   p-4 text-xs md:text-sm lg:text-lg">
                 <Link
@@ -64,7 +64,7 @@ const Footer = () => {
             <div className="flex w-full justify-between items-center mt-5">
                 <span className=" w-1/3 bg-black h-12 rounded-tr-full"></span>
                 <span className=" text-xs text-center text-gray-300">
-                    Copyright © 2024, ZIQMA COLLECTION
+                    Copyright © 2024, Jago Vapor
                 </span>
                 <span className=" w-1/3 bg-black h-12 rounded-tl-full"></span>
             </div>

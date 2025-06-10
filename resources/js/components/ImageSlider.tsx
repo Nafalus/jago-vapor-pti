@@ -15,7 +15,7 @@ const ImageSlider: React.FC<ImageSliderProps> = ({ images }) => {
             if (scrollContainer) {
                 scrollAmount += 1;
                 if (scrollAmount >= scrollContainer.scrollWidth - scrollContainer.clientWidth) {
-                    scrollAmount = 0; // reset scroll
+                    scrollAmount = 0;
                 }
                 scrollContainer.scrollTo({
                     left: scrollAmount,
@@ -39,7 +39,7 @@ const ImageSlider: React.FC<ImageSliderProps> = ({ images }) => {
                     key={index}
                     src={img.src}
                     alt={img.alt}
-                    className="h-20 w-auto flex-shrink-0 bg-amber-700 p-2 rounded-md object-contain"
+                    className="h-12 w-auto sm:h-16 md:h-20 flex-shrink-0 bg-amber-700 p-2 rounded-md object-contain transition-all duration-200"
                 />
             ))}
         </div>

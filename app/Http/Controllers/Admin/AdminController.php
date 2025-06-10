@@ -84,7 +84,6 @@ class AdminController extends Controller
     public function update(Request $request, string $id)
     {
         try {
-            // Validasi input dengan pesan khusus
             $request->validate([
                 'name' => 'required|string|max:255',
                 'username' => 'required|string|max:255|unique:users,username,' . $id,
@@ -114,7 +113,6 @@ class AdminController extends Controller
                 return back()->with('error', 'Data admin tidak ditemukan.');
             }
 
-            // Update data dasar
             $user->fill([
                 'name' => $request->name,
                 'username' => $request->username,
@@ -122,7 +120,6 @@ class AdminController extends Controller
                 'category_id' => $request->category_id,
             ]);
 
-            // Update password jika diisi
             if ($request->filled('password')) {
                 $request->validate([
                     'password' => 'confirmed|min:6',

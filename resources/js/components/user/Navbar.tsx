@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Logo from "../../../../public/Logo/logo.png";
 import { LogOut, Menu, User, X, ShoppingCart } from "lucide-react";
-import { Link, usePage } from "@inertiajs/react";
+import { Link, router, usePage } from "@inertiajs/react";
 import {
     Avatar,
     AvatarFallback,
@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/avatar";
 import { toast } from 'react-toastify';
 import Toastify from '@/components/Toastify';
+import { useMobileNavigation } from '@/hooks/use-mobile-navigation';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -26,6 +27,7 @@ const Navbar = () => {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [currentPath, setCurrentPath] = useState("");
     const { cartCount } = usePage<PageProps>().props;
+    const cleanup = useMobileNavigation();
     useEffect(() => {
         setCurrentPath(window.location.pathname);
     }, []);
@@ -75,9 +77,14 @@ const Navbar = () => {
         }
     }, [flash]);
 
+    const handleLogout = () => {
+        cleanup();
+        router.flushAll();
+    };
+
     return (
         <>
-            <nav className="w-full z-50 py-2 bg-[#09090C] px-2 md:px-8 lg:px-16 flex items-center justify-between top-0 fixed">
+            <nav className="w-full z-50 py-2 bg-[#222222] px-2 md:px-8 lg:px-16 flex items-center justify-between top-0 fixed">
                 <Link href="/">
                     <img src={Logo} alt="logo" className="h-12 w-auto" />
                 </Link>
@@ -173,12 +180,12 @@ const Navbar = () => {
                                     </DropdownMenuGroup>
                                     <DropdownMenuSeparator />
                                     <DropdownMenuGroup>
-                                        <Link href={route("logout")} method="post" as="button">
-                                            <DropdownMenuItem className="cursor-pointer">
+                                        <DropdownMenuItem asChild>
+                                            <Link className="block w-full" method="post" href={route('logout')} as="button" onClick={handleLogout}>
                                                 <LogOut className="mr-2 h-4 w-4" />
-                                                <span>Log out</span>
-                                            </DropdownMenuItem>
-                                        </Link>
+                                                Log out
+                                            </Link>
+                                        </DropdownMenuItem>
                                     </DropdownMenuGroup>
                                 </DropdownMenuContent>
                             </DropdownMenu>

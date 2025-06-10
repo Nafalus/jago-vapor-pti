@@ -5,7 +5,9 @@ use App\Http\Controllers\Admin\CategoryAdminController;
 use App\Http\Controllers\Admin\CategoryProductController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Guest\CartController;
+use App\Http\Controllers\Guest\CheckoutController;
 use App\Http\Controllers\Guest\GuestController;
+use App\Http\Controllers\Guest\TransactionController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -14,13 +16,19 @@ Route::get('/produk', [GuestController::class, 'product'])->name('product.index'
 Route::get('/produk/{slug}', [GuestController::class, 'show'])->name('product.show');
 
 Route::middleware('auth')->group(function () {
-    Route::post('/cart', [CartController::class, 'store'])->name('cart.store');
-    Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
-    Route::delete('/cart/{id}', [CartController::class, 'destroy'])->name('cart.destroy');
-    Route::put('/cart/{id}', [CartController::class, 'update'])->name('cart.update');
-    // Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
-    // return Inertia::render('welcome');)->name('home');
+    Route::prefix('cart')->name('cart.')->group(function () {
+        Route::get('/', [CartController::class, 'index'])->name('index');
+        Route::post('/', [CartController::class, 'store'])->name('store');
+        Route::put('/{id}', [CartController::class, 'update'])->name('update');
+        Route::delete('/{id}', [CartController::class, 'destroy'])->name('destroy');
+        // Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+        // return Inertia::render('welcome');)->name('home');
+    });
+    
+    Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.page');
+    Route::post('/transaction', [TransactionController::class, 'store'])->name('transaction.store');
 });
+
 
 Route::middleware(['auth', 'CekCategory:1'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('dashboard', function () {

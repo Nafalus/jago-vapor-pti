@@ -97,7 +97,7 @@ class CartController extends Controller
         $newQuantity = $request->input('quantity');
         $product = $cart->product;
 
-        if ($product && $newQuantity > $product->stock) {
+        if ($newQuantity > $cart->quantity && $product && $newQuantity > $product->stock) {
             return back()->with('error', 'Stock produk tidak cukup!');
         }
 

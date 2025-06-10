@@ -29,7 +29,7 @@ export default function Index({ products, categories, activeCategory, isGuest }:
     };
 
     const addToCart = (productId: number, e: React.MouseEvent) => {
-        e.preventDefault(); // mencegah Link ke halaman produk
+        e.preventDefault();
         router.post(route('cart.store'), {
             product_id: productId,
         });
@@ -40,8 +40,7 @@ export default function Index({ products, categories, activeCategory, isGuest }:
             <Head title="Produk" />
             <Navbar />
 
-            <div className="flex flex-row pt-28 px-6 min-h-screen bg-black text-white gap-6">
-                {/* Sidebar Kategori */}
+            <div className="flex flex-row pt-28 px-6 min-h-screen bg-[#222222] text-white gap-6">
                 <aside className="w-full max-w-xs">
                     <div className="bg-white text-black rounded-2xl shadow-lg p-5 sticky top-28">
                         <h2 className="text-xl font-bold mb-4">Kategori</h2>
@@ -50,7 +49,7 @@ export default function Index({ products, categories, activeCategory, isGuest }:
                                 <button
                                     onClick={() => handleCategoryClick(null)}
                                     className={`w-full text-left px-4 py-2 rounded-xl transition ${selectedSlug === null
-                                        ? 'bg-black text-white'
+                                        ? 'bg-[#222222] text-white'
                                         : 'bg-gray-100 hover:bg-gray-200'
                                         }`}
                                 >
@@ -62,7 +61,7 @@ export default function Index({ products, categories, activeCategory, isGuest }:
                                     <button
                                         onClick={() => handleCategoryClick(cat.slug)}
                                         className={`w-full text-left px-4 py-2 rounded-xl transition ${selectedSlug === cat.slug
-                                            ? 'bg-black text-white'
+                                            ? 'bg-[#222222] text-white'
                                             : 'bg-gray-100 hover:bg-gray-200'
                                             }`}
                                     >
