@@ -12,6 +12,7 @@ import {
     getSortedRowModel,
     useReactTable,
 } from "@tanstack/react-table";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
     ChevronDown,
     ChevronLeft,
@@ -93,48 +94,45 @@ export function DataTableCustom<TData, TValue>({
     });
 
     return (
-        <div className="w-full bg-card p-4 rounded-lg">
-            <div className="flex flex-col md:flex-row gap-4 md:items-center justify-between mb-4">
-                <DebouncedInput
-                    value={globalFilter ?? ""}
-                    onChange={(value) => setGlobalFilter(String(value))}
-                />
-                <div className="flex items-center gap-2">
-                    {/* <DownloadButton data={data} filename="members-fitlex" /> */}
-                    <select
-                        className="rounded-md cursor-pointer pl-4 pr-8 bg-background text-sm border-border h-[37px]"
-                        value={table.getState().pagination.pageSize}
-                        onChange={(e) => {
-                            table.setPageSize(Number(e.target.value));
-                        }}
-                        defaultValue={10}
-                    >
-                        {[10, 20, 50, 100, 200].map((pageSize) => (
-                            <option
-                                className="cursor-pointer"
-                                key={pageSize}
-                                value={pageSize}
-                            >
-                                Show {pageSize}
-                            </option>
-                        ))}
-                    </select>
+        <Card className="w-full max-w-full shadow-lg border bg-card rounded-2xl min-h-180">
+            <CardHeader className="pb-2">
+                <CardTitle className="text-lg font-bold">
+                    Data Tabel
+                </CardTitle>
+            </CardHeader>
+            <CardContent>
+                <div className="flex flex-col md:flex-row gap-4 md:items-center justify-between mb-4">
+                    <DebouncedInput
+                        value={globalFilter ?? ""}
+                        onChange={(value) => setGlobalFilter(String(value))}
+                    />
+                    <div className="flex items-center gap-2">
+                        <select
+                            className="rounded-md cursor-pointer pl-4 pr-8 bg-background text-sm border border-border h-[37px]"
+                            value={table.getState().pagination.pageSize}
+                            onChange={(e) => {
+                                table.setPageSize(Number(e.target.value));
+                            }}
+                            defaultValue={10}
+                        >
+                            {[10, 20, 50, 100, 200].map((pageSize) => (
+                                <option className="cursor-pointer" key={pageSize} value={pageSize}>
+                                    Show {pageSize}
+                                </option>
+                            ))}
+                        </select>
 
-                    <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                            <Button
-                                variant="outline"
-                                className="ml-auto h-[37px]"
-                            >
-                                Columns <ChevronDown className="ml-2 h-4 w-4" />
-                            </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                            {table
-                                .getAllColumns()
-                                .filter((column) => column.getCanHide())
-                                .map((column) => {
-                                    return (
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                                <Button variant="outline" className="ml-auto h-[37px]">
+                                    Columns <ChevronDown className="ml-2 h-4 w-4" />
+                                </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                                {table
+                                    .getAllColumns()
+                                    .filter((column) => column.getCanHide())
+                                    .map((column) => (
                                         <DropdownMenuCheckboxItem
                                             key={column.id}
                                             className="capitalize"
@@ -145,115 +143,86 @@ export function DataTableCustom<TData, TValue>({
                                         >
                                             {column.id}
                                         </DropdownMenuCheckboxItem>
-                                    );
-                                })}
-                        </DropdownMenuContent>
-                    </DropdownMenu>
+                                    ))}
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                    </div>
                 </div>
-            </div>
-            <div className="rounded-md border">
-                <Table>
-                    <TableHeader>
-                        {table.getHeaderGroups().map((headerGroup) => (
-                            <TableRow key={headerGroup.id}>
-                                {headerGroup.headers.map((header) => {
-                                    return (
+                <div className="rounded-md border overflow-auto">
+                    <Table>
+                        <TableHeader>
+                            {table.getHeaderGroups().map((headerGroup) => (
+                                <TableRow key={headerGroup.id}>
+                                    {headerGroup.headers.map((header) => (
                                         <TableHead key={header.id}>
                                             {header.isPlaceholder
                                                 ? null
-                                                : flexRender(
-                                                    header.column.columnDef
-                                                        .header,
-                                                    header.getContext()
-                                                )}
+                                                : flexRender(header.column.columnDef.header, header.getContext())}
                                         </TableHead>
-                                    );
-                                })}
-                            </TableRow>
-                        ))}
-                    </TableHeader>
-                    <TableBody>
-                        {table.getRowModel().rows?.length ? (
-                            table.getRowModel().rows.map((row) => (
-                                <TableRow
-                                    key={row.id}
-                                    data-state={
-                                        row.getIsSelected() && "selected"
-                                    }
-                                >
-                                    {row.getVisibleCells().map((cell) => (
-                                        <TableCell key={cell.id}>
-                                            {flexRender(
-                                                cell.column.columnDef.cell,
-                                                cell.getContext()
-                                            )}
-                                        </TableCell>
                                     ))}
                                 </TableRow>
-                            ))
-                        ) : (
-                            <TableRow>
-                                <TableCell colSpan={columns.length}>
-                                    <div className="flex items-center flex-col text-gray-500 gap-4 text-lg w-full justify-center my-20">
-                                        <img
-                                            src={NoData}
-                                            className="size-40"
-                                            alt=""
-                                        />
-                                        <span>
-                                            Maaf data yang anda cari tidak
-                                            ditemukan
-                                        </span>
-                                    </div>
-                                </TableCell>
-                            </TableRow>
-                        )}
-                    </TableBody>
-                </Table>
-            </div>
-            <div className="flex items-center justify-end space-x-2 py-4">
-                <div className="flex-1 text-sm text-muted-foreground">
-                    {table.getFilteredSelectedRowModel().rows.length} of{" "}
-                    {table.getFilteredRowModel().rows.length} row(s) selected.
+                            ))}
+                        </TableHeader>
+                        <TableBody>
+                            {table.getRowModel().rows?.length ? (
+                                table.getRowModel().rows.map((row) => (
+                                    <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className="text-black dark:text-white">
+                                        {row.getVisibleCells().map((cell) => (
+                                            <TableCell key={cell.id} className="text-black dark:text-white">
+                                                {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                                            </TableCell>
+                                        ))}
+                                    </TableRow>
+                                ))
+                            ) : (
+                                <TableRow>
+                                    <TableCell colSpan={columns.length}>
+                                        <div className="flex items-center flex-col text-gray-500 gap-4 text-lg w-full justify-center my-6 min-h-[100px]">
+                                            <img src={NoData} className="size-40" alt="" />
+                                            <span>
+                                                Maaf data yang anda cari tidak ditemukan
+                                            </span>
+                                        </div>
+                                    </TableCell>
+                                </TableRow>
+                            )}
+                        </TableBody>
+                    </Table>
                 </div>
-                <div className="gap-2 flex items-center">
-                    <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => table.setPageIndex(0)}
-                        disabled={!table.getCanPreviousPage()}
-                    >
-                        First
-                    </Button>
-                    <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => table.previousPage()}
-                        disabled={!table.getCanPreviousPage()}
-                    >
-                        <ChevronLeft className="size-4" />
-                    </Button>
-                    <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => table.nextPage()}
-                        disabled={!table.getCanNextPage()}
-                    >
-                        <ChevronRight className="size-4" />
-                    </Button>{" "}
-                    <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() =>
-                            table.setPageIndex(table.getPageCount() - 1)
-                        }
-                        disabled={!table.getCanNextPage()}
-                    >
-                        Last
-                    </Button>
+                <div className="flex items-center justify-end space-x-2 py-4">
+                    <div className="flex-1 text-sm text-muted-foreground">
+                        {table.getFilteredSelectedRowModel().rows.length} of{" "}
+                        {table.getFilteredRowModel().rows.length} row(s) selected.
+                    </div>
+                    <div className="gap-2 flex items-center">
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => table.setPageIndex(0)}
+                            disabled={!table.getCanPreviousPage()}
+                        >First</Button>
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => table.previousPage()}
+                            disabled={!table.getCanPreviousPage()}
+                        ><ChevronLeft className="size-4" /></Button>
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => table.nextPage()}
+                            disabled={!table.getCanNextPage()}
+                        ><ChevronRight className="size-4" /></Button>
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => table.setPageIndex(table.getPageCount() - 1)}
+                            disabled={!table.getCanNextPage()}
+                        >Last</Button>
+                    </div>
                 </div>
-            </div>
-        </div>
+            </CardContent>
+        </Card>
     );
 }
 function DebouncedInput<T extends string | number>({
@@ -287,7 +256,7 @@ function DebouncedInput<T extends string | number>({
                 placeholder="Filter..."
                 value={value}
                 onChange={(e) => setValue(e.target.value as T)}
-                className="max-w-sm pl-8 bg-background"
+                className="max-w-sm pl-8 bg-background text-black dark:text-white"
             />
             <SearchIcon
                 size={20}

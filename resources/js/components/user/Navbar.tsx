@@ -48,6 +48,10 @@ const Navbar = () => {
             label: "Produk",
             href: "/produk",
         },
+        ...(user ? [{
+            label: "Transaksi",
+            href: "/transaction",
+        }] : []),
     ];
 
     const { flash } = usePage<PageProps>().props;

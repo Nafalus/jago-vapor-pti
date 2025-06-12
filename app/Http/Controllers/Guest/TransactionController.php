@@ -6,9 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Models\Cart;
 use App\Models\Transaction;
 use App\Models\TransactionDetail;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Inertia\Inertia;
 
 class TransactionController extends Controller
 {
@@ -17,7 +19,16 @@ class TransactionController extends Controller
      */
     public function index()
     {
-        //
+        $user = Auth::user();
+
+        $transactions = Transaction::with('details')
+            ->where('user_id', $user->id)
+            ->orderByDesc('created_at')
+            ->get();
+
+        return Inertia::render('guest/transaction/index', [
+            'transactions' => $transactions,
+        ]);
     }
 
     /**
@@ -38,14 +49,25 @@ class TransactionController extends Controller
         $address = $request->input('address');
         $notes   = $request->input('notes');
 
+        // Validasi minimal field
         if (!$cartIds || !$address) {
-            return back()->with('error', 'Cart atau alamat tidak boleh kosong.');
+            return response()->json([
+                'success' => false,
+                'error' => 'Cart atau alamat tidak boleh kosong.',
+            ], 422);
         }
 
         $cartItems = Cart::with('product')
             ->where('user_id', $user->id)
             ->whereIn('id', $cartIds)
             ->get();
+
+        if ($cartItems->isEmpty()) {
+            return response()->json([
+                'success' => false,
+                'error' => 'Keranjang kosong atau produk tidak ditemukan.',
+            ], 422);
+        }
 
         $errors = [];
         foreach ($cartItems as $cart) {
@@ -58,10 +80,12 @@ class TransactionController extends Controller
         }
         if (!empty($errors)) {
             $errStr = collect($errors)->map(
-                fn($e) =>
-                $e['name'] . ' (Sisa: ' . $e['stock'] . ')'
+                fn($e) => $e['name'] . ' (Sisa: ' . $e['stock'] . ')'
             )->join(', ');
-            return back()->with('error', 'Stock tidak cukup untuk: ' . $errStr);
+            return response()->json([
+                'success' => false,
+                'error' => 'Stock tidak cukup untuk: ' . $errStr,
+            ], 422);
         }
 
         DB::beginTransaction();
@@ -86,20 +110,24 @@ class TransactionController extends Controller
                 $cart->delete();
             }
             DB::commit();
-            return redirect()->route('home', $trx->id)
-                ->with('success', 'Transaksi berhasil!');
+            return response()->json([
+                'success' => true,
+                'transaction_id' => $trx->id,
+            ]);
         } catch (\Throwable $e) {
             DB::rollBack();
-            return back()->with('error', 'Terjadi kesalahan transaksi: ' . $e->getMessage());
+            return response()->json([
+                'success' => false,
+                'error' => 'Terjadi kesalahan transaksi: ' . $e->getMessage(),
+            ], 500);
         }
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function invoice($id)
     {
-        //
+        $transaction = Transaction::with('details', 'user')->findOrFail($id);
+        $pdf = Pdf::loadView('invoices.transaction', compact('transaction'));
+        return $pdf->download('invoice-' . $transaction->code . '.pdf');
     }
 
     /**

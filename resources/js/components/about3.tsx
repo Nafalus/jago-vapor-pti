@@ -79,15 +79,15 @@ const About3 = ({
   title = "About Us",
   description = "Shadcnblocks is a passionate team dedicated to creating innovative solutions that empower businesses to thrive in the digital age.",
   mainImage = {
-    src: "https://shadcnblocks.com/images/block/placeholder-1.svg",
+    src: "",
     alt: "placeholder",
   },
   secondaryImage = {
-    src: "https://shadcnblocks.com/images/block/placeholder-2.svg",
+    src: "",
     alt: "placeholder",
   },
   breakout = {
-    src: "https://shadcnblocks.com/images/block/block-1.svg",
+    src: "",
     alt: "logo",
     title: "Hundreds of blocks at Shadcnblocks.com",
     description:

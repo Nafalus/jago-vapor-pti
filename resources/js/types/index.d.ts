@@ -63,7 +63,36 @@ export interface AdminUser {
     username: string;
     email: string;
     category_id: number;
-    category_admin?: CategoryAdmin; // properti relasi
+    category_admin?: CategoryAdmin;
+}
+
+// types.ts
+export interface TransactionDetail {
+    id: number;
+    transaction_id: number;
+    product_id: number;
+    product_name: string;
+    product_price: string; // as string from API
+    quantity: number;
+    subtotal: string;      // as string from API
+    notes: string | null;
+    created_at: string;
+    updated_at: string;
+    deleted_at: string | null;
+}
+
+export interface Transaction {
+    id: number;
+    user_id: number;
+    code: string;
+    total: string;
+    status: string;
+    address: string;
+    notes: string;
+    created_at: string;
+    updated_at: string;
+    deleted_at: string | null;
+    details: TransactionDetail[];
 }
 
 export interface User {

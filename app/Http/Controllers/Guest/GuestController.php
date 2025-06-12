@@ -49,7 +49,8 @@ class GuestController extends Controller
                     $q->where('slug', $categorySlug);
                 });
             })
-            ->get();
+            ->paginate(8)
+            ->withQueryString();
 
         $categories = CategoryProduct::has('products')->get();
 

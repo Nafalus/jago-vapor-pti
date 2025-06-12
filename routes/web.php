@@ -26,7 +26,9 @@ Route::middleware('auth')->group(function () {
     });
     
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.page');
+    Route::get('/transaction', [TransactionController::class, 'index'])->name('transaction.index');
     Route::post('/transaction', [TransactionController::class, 'store'])->name('transaction.store');
+    Route::get('/transaction/{id}/invoice', [TransactionController::class, 'invoice'])->name('transaction.invoice');
 });
 
 

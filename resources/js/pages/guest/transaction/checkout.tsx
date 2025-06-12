@@ -1,5 +1,4 @@
-// resources/js/pages/guest/Checkout.tsx
-import { Head, router, usePage } from '@inertiajs/react';
+import { Head, router } from '@inertiajs/react';
 import { useState } from 'react';
 import { CartItem } from '@/types';
 import Navbar from '@/components/user/Navbar';
@@ -14,16 +13,67 @@ interface Props {
 export default function CheckoutPage({ carts, cart_ids }: Props) {
     const [address, setAddress] = useState('');
     const [notes, setNotes] = useState('');
+    const [loading, setLoading] = useState(false);
+
     const total = carts.reduce((sum, item) =>
         sum + (item.product?.price || 0) * (item.quantity || 0), 0);
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const downloadInvoice = async (trxId: string) => {
+        const res = await fetch(route('transaction.invoice', trxId));
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `invoice-${trxId}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(url);
+    };
+
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        router.post(route('transaction.store'), {
-            cart_ids: cart_ids,
-            address,
-            notes,
+        setLoading(true);
+        const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+        if (!csrf) {
+            alert("CSRF token not found!");
+            setLoading(false);
+            return;
+        }
+
+        const response = await fetch(route('transaction.store'), {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': csrf,
+                'Accept': 'application/json',
+            },
+            body: JSON.stringify({
+                cart_ids: cart_ids,
+                address,
+                notes
+            }),
+            credentials: 'same-origin',
         });
+
+        setLoading(false);
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            alert(errorData.error || "Transaksi gagal!");
+            return;
+        }
+
+        const data = await response.json();
+
+        if (data.transaction_id) {
+            await downloadInvoice(data.transaction_id.toString());
+            router.visit(route('transaction.index'));
+        } else if (data.error) {
+            alert(data.error);
+        } else {
+            alert("Transaksi gagal!");
+        }
     };
 
     return (
@@ -43,6 +93,7 @@ export default function CheckoutPage({ carts, cart_ids }: Props) {
                                     rows={3}
                                     value={address}
                                     onChange={e => setAddress(e.target.value)}
+                                    disabled={loading}
                                 />
                             </div>
                             <div className="mb-4">
@@ -51,6 +102,7 @@ export default function CheckoutPage({ carts, cart_ids }: Props) {
                                     className="w-full p-2 rounded bg-[#222] border border-gray-700"
                                     value={notes}
                                     onChange={e => setNotes(e.target.value)}
+                                    disabled={loading}
                                 />
                             </div>
                             <div className="mb-4">
@@ -78,8 +130,9 @@ export default function CheckoutPage({ carts, cart_ids }: Props) {
                             <button
                                 type="submit"
                                 className="w-full mt-4 py-3 bg-green-600 text-white rounded-md hover:bg-green-700 font-bold"
+                                disabled={loading}
                             >
-                                Bayar Sekarang
+                                {loading ? "Memproses..." : "Bayar Sekarang"}
                             </button>
                         </form>
                     </div>

@@ -41,7 +41,7 @@ class ProductController extends Controller
                 'category_id' => 'required|exists:category_products,id',
                 'stock' => 'required|numeric|min:0',
                 'price' => 'required|numeric|min:0',
-                'image' => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
+                'image' => 'required|image|mimes:jpg,jpeg,png,gif|max:2048',
             ],
             [
                 'name.required' => 'Nama produk wajib diisi.',
@@ -49,6 +49,7 @@ class ProductController extends Controller
                 'category_id.required' => 'Kategori wajib dipilih.',
                 'stock.required' => 'Stok wajib diisi.',
                 'price.required' => 'Harga wajib diisi.',
+                'image.required' => 'Gambar wajib diisi.',
                 'image.image' => 'File harus berupa gambar.',
                 'image.max' => 'Ukuran gambar maksimal 2MB.',
             ]
