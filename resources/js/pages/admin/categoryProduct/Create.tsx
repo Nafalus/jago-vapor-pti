@@ -23,11 +23,21 @@ const Create: React.FC = () => {
         <div className="w-full flex justify-center mt-10 px-4">
             <form
                 onSubmit={handleSubmit}
-                className="w-full max-w-xl bg-white rounded-xl shadow-md p-6 space-y-6 border border-gray-200"
+                className="
+                    w-full max-w-xl 
+                    bg-white dark:bg-[#18181b] 
+                    rounded-xl shadow-md 
+                    p-6 space-y-6 
+                    border border-gray-200 dark:border-gray-700
+                "
             >
                 <div>
-                    <h2 className="text-xl font-semibold text-gray-800">Tambah Kategori Produk</h2>
-                    <p className="text-sm text-gray-500">Silakan masukkan nama kategori baru di bawah ini.</p>
+                    <h2 className="text-xl font-semibold text-gray-800 dark:text-white">
+                        Tambah Kategori Produk
+                    </h2>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                        Silakan masukkan nama kategori baru di bawah ini.
+                    </p>
                 </div>
 
                 <InputTextLabel
@@ -41,9 +51,11 @@ const Create: React.FC = () => {
                         type: "text",
                         placeholder: "Contoh: Minuman",
                         onChange: (e) => setData("name", e.target.value),
+                        className:
+                            "pl-10 bg-background dark:bg-[#23272f] text-gray-900 dark:text-white"
                     }}
                 >
-                    <MenuSquareIcon className="size-5 text-gray-600 absolute z-10 top-2.5  left-2.5" />
+                    <MenuSquareIcon className="size-5 text-gray-600 dark:text-gray-300 absolute z-10 top-2.5 left-2.5" />
                 </InputTextLabel>
 
                 <div className="flex justify-end gap-3">
@@ -51,7 +63,7 @@ const Create: React.FC = () => {
                         type="reset"
                         variant="outline"
                         size="lg"
-                        className="border-gray-400 hover:border-black transition"
+                        className="border-gray-400 dark:border-gray-600 hover:border-black dark:hover:border-white transition"
                         onClick={() => reset()}
                     >
                         Reset
@@ -61,7 +73,7 @@ const Create: React.FC = () => {
                         disabled={processing}
                         variant="default"
                         size="lg"
-                        className="bg-black text-white hover:bg-gray-800 transition"
+                        className="bg-black text-white hover:bg-gray-800 dark:bg-gray-200 dark:text-black dark:hover:bg-gray-300 transition"
                     >
                         {processing ? <Spinner /> : "Simpan"}
                     </Button>

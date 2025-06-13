@@ -75,15 +75,15 @@ const Edit: React.FC<EditProps> = ({ admin }) => {
                 <Button
                     variant={"outline"}
                     size={"sm"}
-                    className="hover:bg-orange-200 border-orange-500"
+                    className="hover:bg-orange-200 dark:hover:bg-orange-900/40 border-orange-500"
                 >
                     <PenBoxIcon className="h-4 w-4 text-orange-500" />
                 </Button>
             </DialogTrigger>
 
-            <DialogContent className="max-w-lg rounded-lg bg-white p-6">
+            <DialogContent className="max-w-lg rounded-lg bg-white dark:bg-[#18181b] p-6 border border-gray-200 dark:border-gray-700">
                 <DialogHeader>
-                    <DialogTitle>Edit Admin</DialogTitle>
+                    <DialogTitle className="text-gray-800 dark:text-white">Edit Admin</DialogTitle>
                 </DialogHeader>
 
                 <form onSubmit={submit} className="flex flex-col gap-4 mt-4">
@@ -99,9 +99,10 @@ const Edit: React.FC<EditProps> = ({ admin }) => {
                             placeholder: "Masukkan nama Admin",
                             onChange: (e) => setData({ ...data, name: e.target.value }),
                             autoFocus: true,
+                            className: "pl-10 bg-background dark:bg-[#23272f] text-gray-900 dark:text-white",
                         }}
                     >
-                        <DoorOpen className="size-5 text-gray-600 absolute z-10 top-2.5 left-2.5" />
+                        <DoorOpen className="size-5 text-gray-600 dark:text-gray-300 absolute z-10 top-2.5 left-2.5" />
                     </InputTextLabelEdit>
 
                     <InputTextLabelEdit
@@ -115,9 +116,10 @@ const Edit: React.FC<EditProps> = ({ admin }) => {
                             type: "text",
                             placeholder: "Masukkan username Admin",
                             onChange: (e) => setData({ ...data, username: e.target.value }),
+                            className: "pl-10 bg-background dark:bg-[#23272f] text-gray-900 dark:text-white",
                         }}
                     >
-                        <DoorOpen className="size-5 text-gray-600 absolute z-10 top-2.5 left-2.5" />
+                        <DoorOpen className="size-5 text-gray-600 dark:text-gray-300 absolute z-10 top-2.5 left-2.5" />
                     </InputTextLabelEdit>
 
                     <InputTextLabelEdit
@@ -131,9 +133,10 @@ const Edit: React.FC<EditProps> = ({ admin }) => {
                             type: "email",
                             placeholder: "Masukkan email Admin",
                             onChange: (e) => setData({ ...data, email: e.target.value }),
+                            className: "pl-10 bg-background dark:bg-[#23272f] text-gray-900 dark:text-white",
                         }}
                     >
-                        <DoorOpen className="size-5 text-gray-600 absolute z-10 top-2.5 left-2.5" />
+                        <DoorOpen className="size-5 text-gray-600 dark:text-gray-300 absolute z-10 top-2.5 left-2.5" />
                     </InputTextLabelEdit>
 
                     <InputTextLabelEdit
@@ -148,9 +151,10 @@ const Edit: React.FC<EditProps> = ({ admin }) => {
                             placeholder: "Masukkan password baru",
                             autoComplete: "new-password",
                             onChange: (e) => setData({ ...data, password: e.target.value }),
+                            className: "pl-10 bg-background dark:bg-[#23272f] text-gray-900 dark:text-white",
                         }}
                     >
-                        <DoorOpen className="size-5 text-gray-600 absolute z-10 top-2.5 left-2.5" />
+                        <DoorOpen className="size-5 text-gray-600 dark:text-gray-300 absolute z-10 top-2.5 left-2.5" />
                     </InputTextLabelEdit>
 
                     <InputTextLabelEdit
@@ -165,13 +169,14 @@ const Edit: React.FC<EditProps> = ({ admin }) => {
                             placeholder: "Ulangi masukkan password baru",
                             autoComplete: "new-password",
                             onChange: (e) => setData({ ...data, password_confirmation: e.target.value }),
+                            className: "pl-10 bg-background dark:bg-[#23272f] text-gray-900 dark:text-white",
                         }}
                     >
-                        <DoorOpen className="size-5 text-gray-600 absolute z-10 top-2.5 left-2.5" />
+                        <DoorOpen className="size-5 text-gray-600 dark:text-gray-300 absolute z-10 top-2.5 left-2.5" />
                     </InputTextLabelEdit>
 
                     <div className="flex flex-col">
-                        <label htmlFor="category_id" className="mb-1 font-semibold text-gray-700">
+                        <label htmlFor="category_id" className="mb-1 font-semibold text-gray-700 dark:text-gray-200">
                             Kategori Admin
                         </label>
                         <select
@@ -179,7 +184,11 @@ const Edit: React.FC<EditProps> = ({ admin }) => {
                             name="category_id"
                             value={data.category_id}
                             onChange={(e) => setData("category_id", e.target.value)}
-                            className="border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-black"
+                            className="border border-gray-300 dark:border-gray-600 rounded-md p-2
+                                bg-white dark:bg-[#23272f]
+                                text-black dark:text-white
+                                focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white
+                                transition"
                         >
                             <option value="">Pilih kategori</option>
                             {categories.map((cat) => (
@@ -189,7 +198,7 @@ const Edit: React.FC<EditProps> = ({ admin }) => {
                             ))}
                         </select>
                         {errors.category_id && (
-                            <p className="text-red-600 text-sm mt-1">{errors.category_id}</p>
+                            <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.category_id}</p>
                         )}
                     </div>
 

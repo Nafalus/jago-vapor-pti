@@ -17,7 +17,7 @@ interface EditProps {
 }
 
 interface FormData {
-  name: string;
+    name: string;
 }
 
 const Edit = ({ category_product }: EditProps) => {
@@ -44,9 +44,7 @@ const Edit = ({ category_product }: EditProps) => {
             {
                 preserveScroll: true,
                 onSuccess: () => setShowModal(false),
-                onError: () => {
-
-                },
+                onError: () => { },
             }
         );
     };
@@ -58,18 +56,21 @@ const Edit = ({ category_product }: EditProps) => {
                     <Button
                         variant={"outline"}
                         size={"sm"}
-                        className="hover:bg-orange-200 border-orange-500"
+                        className="hover:bg-orange-200 dark:hover:bg-orange-900/40 border-orange-500"
                     >
                         <PenBoxIcon className="h-4 w-4 text-orange-500" />
                     </Button>
                 </DialogTrigger>
-                <DialogContent className="max-w-[340px] sm:max-w-[600px] h-auto rounded-lg overflow-auto bg-white z-[120]">
+                <DialogContent className="max-w-[340px] sm:max-w-[600px] h-auto rounded-lg overflow-auto bg-white dark:bg-[#18181b] z-[120] border border-gray-200 dark:border-gray-700">
                     <DialogHeader>
-                        <DialogTitle className="py-3 text-xl">
+                        <DialogTitle className="py-3 text-xl text-gray-900 dark:text-white">
                             Update Kategori Admin
                         </DialogTitle>
                     </DialogHeader>
-                    <form onSubmit={submit} className="bg-white mt-2 flex flex-col gap-4">
+                    <form
+                        onSubmit={submit}
+                        className="bg-white dark:bg-[#18181b] mt-2 flex flex-col gap-4"
+                    >
                         <InputTextLabelEdit
                             labelFor="name"
                             labelText="Nama Kategori Admin"
@@ -87,9 +88,11 @@ const Edit = ({ category_product }: EditProps) => {
                                     e.target.setSelectionRange(val.length, val.length);
                                 },
                                 autoFocus: true,
+                                className:
+                                    "pl-10 bg-background dark:bg-[#23272f] text-gray-900 dark:text-white",
                             }}
                         >
-                            <DoorOpen className="size-5 text-gray-600 absolute z-10 top-2.5 left-2.5" />
+                            <DoorOpen className="size-5 text-gray-600 dark:text-gray-300 absolute z-10 top-2.5 left-2.5" />
                         </InputTextLabelEdit>
                         <div className="mt-8 w-full flex gap-4 items-center justify-end">
                             <Button className="w-1/2" disabled={processing} type="submit">

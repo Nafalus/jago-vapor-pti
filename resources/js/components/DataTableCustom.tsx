@@ -19,7 +19,6 @@ import {
     ChevronRight,
     SearchIcon,
 } from "lucide-react";
-
 import {
     Table,
     TableBody,
@@ -28,18 +27,18 @@ import {
     TableHeader,
     TableRow,
 } from "./ui/table";
-
-interface DataTableProps<TData, TValue> {
-    columns: ColumnDef<TData, TValue>[];
-    data: TData[];
-}
-
 import NoData from "../../../public/img/no-data.png";
 import { RankingInfo, rankItem } from "@tanstack/match-sorter-utils";
-// import DownloadButton from "./DownloadButton";
 import { Button } from "./ui/button";
-import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuTrigger } from "./ui/dropdown-menu";
+import {
+    DropdownMenu,
+    DropdownMenuCheckboxItem,
+    DropdownMenuContent,
+    DropdownMenuTrigger,
+} from "./ui/dropdown-menu";
 import { Input } from "./ui/input";
+import { useAppearance } from "@/hooks/use-appearance";
+
 declare module "@tanstack/react-table" {
     interface FilterFns {
         fuzzy: FilterFn<unknown>;
@@ -48,6 +47,7 @@ declare module "@tanstack/react-table" {
         itemRank: RankingInfo;
     }
 }
+
 const fuzzyFilter: FilterFn<unknown> = (row, columnId, value, addMeta) => {
     const itemRank = rankItem(row.getValue(columnId), value);
     addMeta({
@@ -56,10 +56,30 @@ const fuzzyFilter: FilterFn<unknown> = (row, columnId, value, addMeta) => {
     return itemRank.passed;
 };
 
+interface DataTableProps<TData, TValue> {
+    columns: ColumnDef<TData, TValue>[];
+    data: TData[];
+}
+
 export function DataTableCustom<TData, TValue>({
     columns,
     data,
 }: DataTableProps<TData, TValue>) {
+    const { appearance } = useAppearance();
+
+    let isDark = appearance === "dark";
+    if (appearance === "system" && typeof window !== "undefined") {
+        isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    // Styling
+    const cardBgClass = isDark ? "bg-[#18181b]" : "bg-white";
+    const thBgClass = "bg-gray-100";
+    const tdBgClass = "bg-gray-100";
+    const thTextClass = "text-black";
+    const tdTextClass = "text-black";
+    const borderClass = isDark ? "border-gray-800" : "border-gray-200";
+
     const [sorting, setSorting] = React.useState<SortingState>([]);
     const [columnFilters, setColumnFilters] =
         React.useState<ColumnFiltersState>([]);
@@ -94,7 +114,7 @@ export function DataTableCustom<TData, TValue>({
     });
 
     return (
-        <Card className="w-full max-w-full shadow-lg border bg-card rounded-2xl min-h-180">
+        <Card className={`w-full max-w-full shadow-lg border ${borderClass} ${cardBgClass} rounded-2xl min-h-180`}>
             <CardHeader className="pb-2">
                 <CardTitle className="text-lg font-bold">
                     Data Tabel
@@ -105,10 +125,16 @@ export function DataTableCustom<TData, TValue>({
                     <DebouncedInput
                         value={globalFilter ?? ""}
                         onChange={(value) => setGlobalFilter(String(value))}
+                        className={tdTextClass}
                     />
                     <div className="flex items-center gap-2">
                         <select
-                            className="rounded-md cursor-pointer pl-4 pr-8 bg-background text-sm border border-border h-[37px]"
+                            className={`
+                                rounded-md cursor-pointer pl-4 pr-8 
+                                bg-white dark:bg-[#23272f]
+                                text-black dark:text-white
+                                text-sm border border-border h-[37px]
+                            `}
                             value={table.getState().pagination.pageSize}
                             onChange={(e) => {
                                 table.setPageSize(Number(e.target.value));
@@ -123,11 +149,11 @@ export function DataTableCustom<TData, TValue>({
                         </select>
 
                         <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                                <Button variant="outline" className="ml-auto h-[37px]">
+                            {/* <DropdownMenuTrigger asChild>
+                                <Button variant="outline" className="ml-auto h-[37px]" type="button">
                                     Columns <ChevronDown className="ml-2 h-4 w-4" />
                                 </Button>
-                            </DropdownMenuTrigger>
+                            </DropdownMenuTrigger> */}
                             <DropdownMenuContent align="end">
                                 {table
                                     .getAllColumns()
@@ -148,13 +174,15 @@ export function DataTableCustom<TData, TValue>({
                         </DropdownMenu>
                     </div>
                 </div>
-                <div className="rounded-md border overflow-auto">
+
+                {/* overflow-x-auto hanya untuk horizontal scroll */}
+                <div className={`rounded-md border ${borderClass} overflow-x-auto`}>
                     <Table>
                         <TableHeader>
                             {table.getHeaderGroups().map((headerGroup) => (
                                 <TableRow key={headerGroup.id}>
                                     {headerGroup.headers.map((header) => (
-                                        <TableHead key={header.id}>
+                                        <TableHead key={header.id} className={`${thBgClass} ${thTextClass}`}>
                                             {header.isPlaceholder
                                                 ? null
                                                 : flexRender(header.column.columnDef.header, header.getContext())}
@@ -166,9 +194,16 @@ export function DataTableCustom<TData, TValue>({
                         <TableBody>
                             {table.getRowModel().rows?.length ? (
                                 table.getRowModel().rows.map((row) => (
-                                    <TableRow key={row.id} data-state={row.getIsSelected() && "selected"} className="text-black dark:text-white">
+                                    <TableRow
+                                        key={row.id}
+                                        data-state={row.getIsSelected() && "selected"}
+                                        className={`${tdBgClass} ${tdTextClass}`}
+                                    >
                                         {row.getVisibleCells().map((cell) => (
-                                            <TableCell key={cell.id} className="text-black dark:text-white">
+                                            <TableCell
+                                                key={cell.id}
+                                                className={`${tdBgClass} ${tdTextClass}`}
+                                            >
                                                 {flexRender(cell.column.columnDef.cell, cell.getContext())}
                                             </TableCell>
                                         ))}
@@ -177,7 +212,7 @@ export function DataTableCustom<TData, TValue>({
                             ) : (
                                 <TableRow>
                                     <TableCell colSpan={columns.length}>
-                                        <div className="flex items-center flex-col text-gray-500 gap-4 text-lg w-full justify-center my-6 min-h-[100px]">
+                                        <div className={`flex items-center flex-col gap-4 text-lg w-full justify-center my-6 min-h-[100px] ${tdTextClass}`}>
                                             <img src={NoData} className="size-40" alt="" />
                                             <span>
                                                 Maaf data yang anda cari tidak ditemukan
@@ -189,6 +224,7 @@ export function DataTableCustom<TData, TValue>({
                         </TableBody>
                     </Table>
                 </div>
+
                 <div className="flex items-center justify-end space-x-2 py-4">
                     <div className="flex-1 text-sm text-muted-foreground">
                         {table.getFilteredSelectedRowModel().rows.length} of{" "}
@@ -225,15 +261,18 @@ export function DataTableCustom<TData, TValue>({
         </Card>
     );
 }
+
 function DebouncedInput<T extends string | number>({
     value: initialValue,
     onChange,
     debounce = 0,
+    className,
     ...props
 }: {
     value: T;
     onChange: (value: T) => void;
     debounce?: number;
+    className?: string;
 } & Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange">) {
     const [value, setValue] = React.useState<T>(initialValue);
 
@@ -256,7 +295,7 @@ function DebouncedInput<T extends string | number>({
                 placeholder="Filter..."
                 value={value}
                 onChange={(e) => setValue(e.target.value as T)}
-                className="max-w-sm pl-8 bg-background text-black dark:text-white"
+                className={`max-w-sm pl-8 bg-background ${className || ""}`}
             />
             <SearchIcon
                 size={20}

@@ -19,7 +19,6 @@ interface EditProps {
 
 const Edit = ({ product }: EditProps) => {
     const [showModal, setShowModal] = useState(false);
-
     const { categoriesProduct } = usePage<PageProps>().props;
 
     const { data, setData, errors, processing } = useForm({
@@ -30,7 +29,6 @@ const Edit = ({ product }: EditProps) => {
         stock: product.stock,
         price: product.price,
     });
-
 
     useEffect(() => {
         setData({
@@ -54,13 +52,12 @@ const Edit = ({ product }: EditProps) => {
             },
             {
                 preserveScroll: true,
-                onSuccess: () => {
-                    setShowModal(false);
-                },
+                onSuccess: () => setShowModal(false),
             }
         );
     };
-    const [previewImage, setPreviewImage] = useState(null);
+
+    const [previewImage, setPreviewImage] = useState<string | null>(null);
 
     const handleFileChange = (e: any) => {
         const file = e.target.files[0];
@@ -93,32 +90,30 @@ const Edit = ({ product }: EditProps) => {
                         variant={"outline"}
                         onClick={() => setShowModal(true)}
                         size={"sm"}
-                        className=" hover:bg-orange-200 border-orange-500"
+                        className="hover:bg-orange-200 dark:hover:bg-orange-900/40 border-orange-500"
                     >
                         <PenBoxIcon className="h-4 w-4 text-orange-500" />
                     </Button>
                 </DialogTrigger>
-                <DialogContent className=" max-w-[340px] z-[120] sm:max-w-[600px] h-[85vh] md:h-[70vh]  rounded-lg overflow-auto bg-white">
+                <DialogContent className="max-w-[340px] z-[120] sm:max-w-[600px] h-[85vh] md:h-[70vh] rounded-lg overflow-auto bg-white dark:bg-[#18181b] border border-gray-200 dark:border-gray-700">
                     <DialogHeader>
-                        <DialogTitle className="py-3 text-xl">
+                        <DialogTitle className="py-3 text-xl text-gray-900 dark:text-white">
                             Update Produk
                         </DialogTitle>
                     </DialogHeader>
-                    <div className="bg-white mt-2">
+                    <div className="bg-white dark:bg-[#18181b] mt-2">
                         <form onSubmit={submit}>
-                            <div className="flex flex-col gap-4 ">
+                            <div className="flex flex-col gap-4">
                                 <div className="mb-4 flex flex-col gap-2">
-                                    <div className="flex items-center  w-full justify-center mt-2">
+                                    <div className="flex items-center w-full justify-center mt-2">
                                         <div className="relative">
                                             <img
-                                                className=" object-cover h-52 w-60 border-2 rounded-xl"
+                                                className="object-cover h-52 w-60 border-2 rounded-xl"
                                                 src={
                                                     previewImage
                                                         ? previewImage
-                                                        : window.location
-                                                            .origin +
-                                                        "/storage/" +
-                                                        data.image
+                                                        : window.location.origin +
+                                                        "/storage/" + data.image
                                                 }
                                             />
                                             <label
@@ -130,7 +125,7 @@ const Edit = ({ product }: EditProps) => {
                                         </div>
                                     </div>
 
-                                    <div className=" items-center gap-2 hidden">
+                                    <div className="items-center gap-2 hidden">
                                         <input
                                             id="foto"
                                             type="file"
@@ -141,8 +136,7 @@ const Edit = ({ product }: EditProps) => {
                                             }
                                         />
                                     </div>
-
-                                    <span className="text-red-600">
+                                    <span className="text-red-600 dark:text-red-400">
                                         {errors.image}
                                     </span>
                                 </div>
@@ -158,9 +152,10 @@ const Edit = ({ product }: EditProps) => {
                                         placeholder: "Masukkan nama Produk",
                                         onChange: (e) => setData({ ...data, name: e.target.value }),
                                         autoFocus: true,
+                                        className: "pl-10 bg-background dark:bg-[#23272f] text-gray-900 dark:text-white"
                                     }}
                                 >
-                                    <PenBoxIcon className="size-5 text-gray-600 absolute z-10 top-2.5 left-2.5" />
+                                    <PenBoxIcon className="size-5 text-gray-600 dark:text-gray-300 absolute z-10 top-2.5 left-2.5" />
                                 </InputTextLabelEdit>
 
                                 <InputTextLabelEdit
@@ -172,12 +167,12 @@ const Edit = ({ product }: EditProps) => {
                                         name: "description",
                                         value: data.description,
                                         type: "textarea",
-                                        placeholder: "Masukkan nama Produk",
+                                        placeholder: "Masukkan deskripsi produk",
                                         onChange: (e) => setData({ ...data, description: e.target.value }),
-                                        autoFocus: true,
+                                        className: "pl-10 bg-background dark:bg-[#23272f] text-gray-900 dark:text-white"
                                     }}
                                 >
-                                    <PiIcon className="size-5 text-gray-600 absolute z-10 top-2.5 left-2.5" />
+                                    <PiIcon className="size-5 text-gray-600 dark:text-gray-300 absolute z-10 top-2.5 left-2.5" />
                                 </InputTextLabelEdit>
 
                                 <InputTextLabelEdit
@@ -194,9 +189,10 @@ const Edit = ({ product }: EditProps) => {
                                             const raw = e.target.value.replace(/\D/g, "");
                                             setData({ ...data, stock: Number(raw) });
                                         },
+                                        className: "pl-10 bg-background dark:bg-[#23272f] text-gray-900 dark:text-white"
                                     }}
                                 >
-                                    <PiIcon className="size-5 text-gray-600 absolute z-10 top-2.5 left-2.5" />
+                                    <PiIcon className="size-5 text-gray-600 dark:text-gray-300 absolute z-10 top-2.5 left-2.5" />
                                 </InputTextLabelEdit>
 
                                 <InputTextLabelEdit
@@ -213,15 +209,16 @@ const Edit = ({ product }: EditProps) => {
                                             const raw = unformatRupiah(e.target.value);
                                             setData({ ...data, price: Number(raw) });
                                         },
+                                        className: "pl-10 bg-background dark:bg-[#23272f] text-gray-900 dark:text-white"
                                     }}
                                 >
-                                    <span className="absolute z-10 top-2.5 left-2.5 text-sm font-semibold text-gray-600">
+                                    <span className="absolute z-10 top-2.5 left-2.5 text-sm font-semibold text-gray-600 dark:text-gray-300">
                                         Rp
                                     </span>
                                 </InputTextLabelEdit>
 
                                 <div className="flex flex-col">
-                                    <label htmlFor="category_id" className="mb-1 font-semibold text-gray-700">
+                                    <label htmlFor="category_id" className="mb-1 font-semibold text-gray-700 dark:text-gray-200">
                                         Kategori Produk
                                     </label>
                                     <select
@@ -229,7 +226,11 @@ const Edit = ({ product }: EditProps) => {
                                         name="category_id"
                                         value={data.category_id}
                                         onChange={(e) => setData("category_id", e.target.value)}
-                                        className="border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-black"
+                                        className="border border-gray-300 dark:border-gray-600 rounded-md p-2
+                                            bg-white dark:bg-[#23272f]
+                                            text-black dark:text-white
+                                            focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white
+                                            transition"
                                     >
                                         <option value="">Pilih kategori</option>
                                         {categoriesProduct.map((cat) => (
@@ -239,7 +240,7 @@ const Edit = ({ product }: EditProps) => {
                                         ))}
                                     </select>
                                     {errors.category_id && (
-                                        <p className="text-red-600 text-sm mt-1">{errors.category_id}</p>
+                                        <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.category_id}</p>
                                     )}
                                 </div>
                             </div>
