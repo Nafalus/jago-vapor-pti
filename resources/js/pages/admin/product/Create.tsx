@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import InputTextLabel from "@/components/InputTextLabel";
 import { Button } from "@/components/ui/button";
 import { useForm, usePage } from "@inertiajs/react";
@@ -10,6 +10,10 @@ import Spinner from "@/components/Spinner";
 
 const Create: React.FC = () => {
     const { categoriesProduct } = usePage<PageProps>().props;
+
+    const fileInputRef = useRef<HTMLInputElement | null>(null);
+    const [previewImage, setPreviewImage] = useState<string | null>(null);
+
     const { data, setData, post, processing, errors, reset } = useForm({
         name: "",
         image: null as File | null,
@@ -19,47 +23,44 @@ const Create: React.FC = () => {
         price: "",
     });
 
-    const [previewImage, setPreviewImage] = useState<string | null>(null);
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (file) {
             const imageUrl = URL.createObjectURL(file);
             setPreviewImage(imageUrl);
-            setData({
-                ...data,
-                image: file,
-            });
+            setData("image", file);
         }
     };
 
-    function handleSubmit(e: any) {
+    const formatRupiah = (value: string): string => {
+        const clean = value.replace(/\D/g, "");
+        return clean.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    };
+
+    const unformatRupiah = (formatted: string): string => {
+        return formatted.replace(/\./g, "");
+    };
+
+    const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         post(route("admin.product.store"), {
             forceFormData: true,
-            onSuccess: () => reset(),
             preserveScroll: true,
+            onSuccess: () => {
+                reset();
+                setPreviewImage(null);
+                if (fileInputRef.current) {
+                    fileInputRef.current.value = "";
+                }
+            },
         });
-    }
-
-    function formatRupiah(value: string): string {
-        const cleanValue = value.replace(/\D/g, "");
-        return cleanValue.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-    }
-
-    function unformatRupiah(formatted: string): string {
-        return formatted.replace(/\./g, "");
-    }
+    };
 
     return (
         <div className="w-full flex justify-center mt-10 px-4">
             <form
                 onSubmit={handleSubmit}
-                className="
-                    flex flex-col gap-4 mt-6 p-4
-                    bg-white dark:bg-[#18181b]
-                    border border-gray-200 dark:border-gray-700
-                    rounded-lg lg:w-4/5
-                "
+                className="flex flex-col gap-4 mt-6 p-4 bg-white dark:bg-[#18181b] border border-gray-200 dark:border-gray-700 rounded-lg lg:w-4/5"
             >
                 <InputTextLabel
                     variant="wajib"
@@ -72,12 +73,11 @@ const Create: React.FC = () => {
                         name: "name",
                         type: "text",
                         placeholder: "Masukkan produk",
-                        onChange: (e) => setData({ ...data, name: e.target.value }),
-                        className:
-                            "pl-10 bg-background dark:bg-[#23272f] text-gray-900 dark:text-white"
+                        onChange: (e) => setData("name", e.target.value),
+                        className: "pl-10 bg-background dark:bg-[#23272f] text-gray-900 dark:text-white",
                     }}
                 >
-                    <MenuSquareIcon className="size-5 text-gray-600 dark:text-gray-300 absolute z-10 top-2.5 left-2.5" />
+                    <MenuSquareIcon className="size-5 text-gray-600 dark:text-gray-300 absolute top-2.5 left-2.5" />
                 </InputTextLabel>
 
                 <InputTextLabel
@@ -91,16 +91,15 @@ const Create: React.FC = () => {
                         name: "stock",
                         type: "text",
                         placeholder: "Masukkan stok produk",
-                        onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
+                        onChange: (e) => {
                             const raw = e.target.value.replace(/\D/g, "");
                             const clean = raw.replace(/^0+(?!$)/, "");
                             setData("stock", clean);
                         },
-                        className:
-                            "pl-10 bg-background dark:bg-[#23272f] text-gray-900 dark:text-white"
+                        className: "pl-10 bg-background dark:bg-[#23272f] text-gray-900 dark:text-white",
                     }}
                 >
-                    <MenuSquareIcon className="size-5 text-gray-600 dark:text-gray-300 absolute z-10 top-2.5 left-2.5" />
+                    <MenuSquareIcon className="size-5 text-gray-600 dark:text-gray-300 absolute top-2.5 left-2.5" />
                 </InputTextLabel>
 
                 <InputTextLabel
@@ -114,34 +113,29 @@ const Create: React.FC = () => {
                         name: "price",
                         type: "text",
                         placeholder: "Masukkan harga produk",
-                        onChange: (e) => {
-                            const unformatted = unformatRupiah(e.target.value);
-                            setData("price", unformatted);
-                        },
-                        className:
-                            "pl-10 bg-background dark:bg-[#23272f] text-gray-900 dark:text-white"
+                        onChange: (e) => setData("price", unformatRupiah(e.target.value)),
+                        className: "pl-10 bg-background dark:bg-[#23272f] text-gray-900 dark:text-white",
                     }}
                 >
-                    <MenuSquareIcon className="size-5 text-gray-600 dark:text-gray-300 absolute z-10 top-2.5 left-2.5" />
+                    <MenuSquareIcon className="size-5 text-gray-600 dark:text-gray-300 absolute top-2.5 left-2.5" />
                 </InputTextLabel>
 
                 <InputTextLabel
                     variant="wajib"
                     labelFor="description"
-                    labelText="Nama Deskripsi Produk"
-                    error={errors && errors.description ? errors.description : ""}
+                    labelText="Deskripsi Produk"
+                   error={errors && errors.description ? errors.description : ""}
                     inputId="description"
                     inputProps={{
                         value: data.description,
                         name: "description",
                         type: "text",
-                        placeholder: "Masukkan warna produk",
-                        onChange: (e) => setData({ ...data, description: e.target.value }),
-                        className:
-                            "pl-10 bg-background dark:bg-[#23272f] text-gray-900 dark:text-white"
+                        placeholder: "Masukkan deskripsi",
+                        onChange: (e) => setData("description", e.target.value),
+                        className: "pl-10 bg-background dark:bg-[#23272f] text-gray-900 dark:text-white",
                     }}
                 >
-                    <MenuSquareIcon className="size-5 text-gray-600 dark:text-gray-300 absolute z-10 top-2.5 left-2.5" />
+                    <MenuSquareIcon className="size-5 text-gray-600 dark:text-gray-300 absolute top-2.5 left-2.5" />
                 </InputTextLabel>
 
                 <SelectOptionCustom
@@ -150,7 +144,7 @@ const Create: React.FC = () => {
                     htmlFor="category_id"
                     variant="wajib"
                     options={categoriesProduct}
-                    value={data.category_id?.toString() ?? ""}
+                    value={data.category_id}
                     onChange={(val) => setData("category_id", val)}
                     errors={errors.category_id}
                 />
@@ -162,21 +156,14 @@ const Create: React.FC = () => {
                         </span>
                         <label
                             htmlFor="image"
-                            className="
-                                flex items-center cursor-pointer gap-2
-                                hover:bg-slate-100 dark:hover:bg-[#23272f]
-                                transform duration-300 flex-col justify-center
-                                p-16
-                                bg-white dark:bg-[#23272f]
-                                border border-dashed rounded-lg
-                                border-gray-500 dark:border-gray-400
-                            "
+                            className="flex items-center cursor-pointer gap-2 hover:bg-slate-100 dark:hover:bg-[#23272f] p-16 bg-white dark:bg-[#23272f] border border-dashed rounded-lg border-gray-500 dark:border-gray-400"
                         >
                             <input
                                 type="file"
                                 id="image"
                                 className="hidden"
                                 onChange={handleImageChange}
+                                ref={fileInputRef}
                             />
                             <>
                                 <ImageIcon className="size-16 text-gray-400 dark:text-gray-300" />
@@ -208,9 +195,8 @@ const Create: React.FC = () => {
                                     type="button"
                                     onClick={() => {
                                         setPreviewImage(null);
-                                        setData({ ...data, image: null });
-                                        const fileInput = document.getElementById("image") as HTMLInputElement;
-                                        if (fileInput) fileInput.value = "";
+                                        setData("image", null);
+                                        if (fileInputRef.current) fileInputRef.current.value = "";
                                     }}
                                 >
                                     <CircleX className="size-6 text-red-500" />
@@ -221,13 +207,17 @@ const Create: React.FC = () => {
                 </div>
                 <InputError message={errors.image} />
 
-                <div className="flex items-center justify-end gap-2 ">
+                <div className="flex items-center justify-end gap-2">
                     <Button
                         type="reset"
                         variant="outline"
                         size="lg"
                         className="border-gray-400 dark:border-gray-600 hover:border-black dark:hover:border-white transition"
-                        onClick={() => reset()}
+                        onClick={() => {
+                            reset();
+                            setPreviewImage(null);
+                            if (fileInputRef.current) fileInputRef.current.value = "";
+                        }}
                     >
                         Reset
                     </Button>

@@ -25,21 +25,20 @@ const ImageSlider: React.FC<ImageSliderProps> = ({ images }) => {
         };
 
         const interval = setInterval(autoScroll, 30);
-
         return () => clearInterval(interval);
     }, []);
 
     return (
         <div
             ref={scrollRef}
-            className="flex overflow-x-auto space-x-7 no-scrollbar scroll-smooth "
+            className="flex overflow-x-auto space-x-7 no-scrollbar scroll-smooth"
         >
             {images.map((img, index) => (
                 <img
                     key={index}
                     src={img.src}
                     alt={img.alt}
-                    className="h-12 w-auto sm:h-16 md:h-20 flex-shrink-0 bg-amber-700 p-2 rounded-md object-contain transition-all duration-200"
+                    className="h-36 w-auto min-w-[160px] flex-shrink-0 bg-white dark:bg-zinc-800 p-6 rounded-2xl object-contain shadow-lg transition-transform duration-300 hover:scale-105"
                 />
             ))}
         </div>

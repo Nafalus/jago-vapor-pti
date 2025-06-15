@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\CategoryAdminController;
 use App\Http\Controllers\Admin\CategoryProductController;
+use App\Http\Controllers\Admin\CollaborationController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\TransactionController as AdminTransactionController;
 use App\Http\Controllers\Guest\CartController;
@@ -36,7 +37,6 @@ Route::middleware('auth')->group(function () {
     });
 });
 
-
 Route::middleware(['auth', 'CekCategory:1'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('dashboard', function () {
         return Inertia::render('dashboard');
@@ -68,6 +68,13 @@ Route::middleware(['auth', 'CekCategory:1'])->prefix('admin')->name('admin.')->g
         Route::post('/', [ProductController::class, 'store'])->name('store');
         Route::put('/{id}', [ProductController::class, 'update'])->name('update');
         Route::delete('/{id}', [ProductController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('collaboration')->name('collaboration.')->group(function () {
+        Route::get('/', [CollaborationController::class, 'index'])->name('index');
+        Route::post('/', [CollaborationController::class, 'store'])->name('store');
+        Route::put('/{id}', [CollaborationController::class, 'update'])->name('update');
+        Route::delete('/{id}', [CollaborationController::class, 'destroy'])->name('destroy');
     });
 
     Route::prefix('transaction')->name('transaction.')->group(function () {

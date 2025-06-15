@@ -8,7 +8,7 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { NavItem } from '@/types';
-import { BarChart2, Box, Compass, FileText, LayoutGrid, Package, Tags, UserCircle, User, BadgeCheck, CreditCard } from 'lucide-react';
+import { BarChart2, Box, Compass, FileText, LayoutGrid, Package, Tags, UserCircle, User, BadgeCheck, CreditCard, Handshake } from 'lucide-react';
 import { NavUser } from './nav-user';
 import { NavMain } from './nav-main';
 import { Link } from '@inertiajs/react';
@@ -58,28 +58,13 @@ const mainNavItems: NavItem[] = [
         title: 'Transaksi',
         href: '/admin/transaction',
         icon: CreditCard,
+    },
+    {
+        title: 'Collaboration',
+        href: '/admin/collaboration',
+        icon: Handshake,
     }
 
-    // {
-    //     title: 'Laporan',
-    //     href: '/laporan',
-    //     icon: BarChart2,
-    // },
-    // {
-    //     title: 'Transaksi',
-    //     href: '/transaksi',
-    //     icon: FileText,
-    // },
-    // {
-    //     title: 'Riwayat Transaksi',
-    //     href: '/riwayat_transaksi',
-    //     icon: FileText,
-    // },
-    // {
-    //     title: 'Tes',
-    //     href: '/tes',
-    //     icon: Compass,
-    // },
 ];
 
 export function AppSidebar() {

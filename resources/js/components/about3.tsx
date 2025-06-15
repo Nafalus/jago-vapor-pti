@@ -103,7 +103,7 @@ const About3 = ({
   achievements = defaultAchievements,
 }: About3Props = {}) => {
   return (
-    <section className="py-32">
+    <section className="py-20">
       <div className="container">
         <div className="mb-14 grid gap-5 text-center md:grid-cols-2 md:text-left">
           <h1 className="text-5xl font-semibold">{title}</h1>
@@ -140,7 +140,7 @@ const About3 = ({
           </div>
         </div>
         {companies.length > 0 && (
-          <div className="py-32">
+          <div className="py-20">
             <p className="text-center">{companiesTitle}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-8">
               <ImageSlider
