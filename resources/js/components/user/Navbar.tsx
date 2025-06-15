@@ -174,14 +174,7 @@ const Navbar = () => {
                                 <DropdownMenuContent className="w-56 mt-2 bg-[#1f1f1f] text-white border border-gray-700 shadow-lg z-[9999]">
                                     <DropdownMenuLabel>My Account</DropdownMenuLabel>
                                     <DropdownMenuSeparator />
-                                    <DropdownMenuGroup>
-                                        <Link href="/profile">
-                                            <DropdownMenuItem className="cursor-pointer">
-                                                <User className="mr-2 h-4 w-4" />
-                                                <span>Profile</span>
-                                            </DropdownMenuItem>
-                                        </Link>
-                                    </DropdownMenuGroup>
+                                    
                                     <DropdownMenuSeparator />
                                     <DropdownMenuGroup>
                                         <DropdownMenuItem asChild>

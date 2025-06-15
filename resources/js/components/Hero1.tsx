@@ -27,14 +27,14 @@ const Hero1 = ({
     heading,
     description,
     buttons = {
-        primary: {
-            text: "Discover all components",
-            url: "https://www.shadcnblocks.com",
-        },
-        secondary: {
-            text: "View on GitHub",
-            url: "https://www.shadcnblocks.com",
-        },
+        // primary: {
+        //     text: "Discover all components",
+        //     url: "https://www.shadcnblocks.com",
+        // },
+        // secondary: {
+        //     text: "View on GitHub",
+        //     url: "https://www.shadcnblocks.com",
+        // },
     },
     image
 }: Hero1Props) => {

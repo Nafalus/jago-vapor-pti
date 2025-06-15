@@ -49,18 +49,19 @@ const Blog7 = ({
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {posts.map((product) => (
             <Card key={product.id} className="grid grid-rows-[auto_auto_1fr_auto] pt-0">
-              <div className="aspect-16/9 w-full">
+              <div className="w-full overflow-hidden rounded-t-xl">
                 <Link
                   href={`/produk/${product.slug}`}
-                  className="transition-opacity duration-200 fade-in hover:opacity-70 block"
+                  className="block"
                 >
                   <img
                     src={`/storage/${product.image}`}
                     alt={product.name}
-                    className="h-full w-full object-cover object-center"
+                    className="w-full h-52 object-cover object-center transition duration-300 hover:opacity-80"
                   />
                 </Link>
               </div>
+
               <CardHeader>
                 <h3 className="text-lg font-semibold hover:underline md:text-xl">
                   <Link href={`/produk/${product.slug}`}>{product.name}</Link>
@@ -72,7 +73,7 @@ const Blog7 = ({
               <CardContent>
                 <p className="text-sm line-clamp-2">{product.description}</p>
                 <p className="text-lg font-bold text-green-600 mt-2">
-                  <FormatRupiah value={product.price}/>
+                  <FormatRupiah value={product.price} />
                 </p>
               </CardContent>
               <CardFooter>

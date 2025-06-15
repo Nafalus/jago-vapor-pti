@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import ImageSlider from "./ImageSlider";
+import { Link } from "@inertiajs/react";
 
 interface About3Props {
   title?: string;
@@ -115,20 +116,20 @@ const About3 = ({
             className="size-full max-h-[620px] rounded-xl object-cover lg:col-span-2"
           />
           <div className="flex flex-col gap-7 md:flex-row lg:flex-col">
-            <div className="bg-muted flex flex-col justify-between gap-6 rounded-xl p-7 md:w-1/2 lg:w-auto">
+            <div className="bg-zinc-800 shadow-md border border-zinc-700 flex flex-col justify-between gap-6 rounded-xl p-7 md:w-1/2 lg:w-auto">
               <img
                 src={breakout.src}
                 alt={breakout.alt}
                 className="mr-auto h-12"
               />
               <div>
-                <p className="mb-2 text-lg font-semibold text-black">{breakout.title}</p>
-                <p className="text-muted-foreground">{breakout.description}</p>
+                <p className="mb-2 text-lg font-semibold text-white">{breakout.title}</p>
+                <p className="text-gray-300">{breakout.description}</p>
               </div>
               <Button variant="default" className="mr-auto" asChild>
-                <a href={breakout.buttonUrl} target="_blank">
+                <Link href={breakout.buttonUrl ?? '#'}>
                   {breakout.buttonText}
-                </a>
+                </Link>
               </Button>
             </div>
             <img
@@ -138,36 +139,19 @@ const About3 = ({
             />
           </div>
         </div>
-        <div className="py-32">
-          <p className="text-center">{companiesTitle} </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-8">
-            <ImageSlider
-              images={companies.map((c) => ({
-                src: c.src,
-                alt: c.alt,
-              }))}
-            />
+        {companies.length > 0 && (
+          <div className="py-32">
+            <p className="text-center">{companiesTitle}</p>
+            <div className="mt-8 flex flex-wrap justify-center gap-8">
+              <ImageSlider
+                images={companies.map((c) => ({
+                  src: c.src,
+                  alt: c.alt,
+                }))}
+              />
+            </div>
           </div>
-        </div>
-        <div className="bg-muted relative overflow-hidden rounded-xl p-10 md:p-16">
-          <div className="flex flex-col gap-4 text-center md:text-left">
-            <h2 className="text-4xl font-semibold text-black">{achievementsTitle}</h2>
-            <p className="text-muted-foreground max-w-xl">
-              {achievementsDescription}
-            </p>
-          </div>
-          <div className="mt-10 flex flex-wrap justify-between gap-10 text-center text-black">
-            {achievements.map((item, idx) => (
-              <div className="flex flex-col gap-4" key={item.label + idx}>
-                <p>{item.label}</p>
-                <span className="text-4xl font-semibold md:text-5xl">
-                  {item.value}
-                </span>
-              </div>
-            ))}
-          </div>
-          <div className="pointer-events-none absolute -top-1 right-1 z-10 hidden h-full w-full bg-[linear-gradient(to_right,hsl(var(--muted-foreground))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--muted-foreground))_1px,transparent_1px)] bg-[size:80px_80px] opacity-15 [mask-image:linear-gradient(to_bottom_right,#000,transparent,transparent)] md:block"></div>
-        </div>
+        )}
       </div>
     </section>
   );

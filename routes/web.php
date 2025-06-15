@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\CategoryAdminController;
 use App\Http\Controllers\Admin\CategoryProductController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\TransactionController as AdminTransactionController;
 use App\Http\Controllers\Guest\CartController;
 use App\Http\Controllers\Guest\CheckoutController;
 use App\Http\Controllers\Guest\GuestController;
@@ -24,11 +25,15 @@ Route::middleware('auth')->group(function () {
         // Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
         // return Inertia::render('welcome');)->name('home');
     });
-    
+
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.page');
-    Route::get('/transaction', [TransactionController::class, 'index'])->name('transaction.index');
-    Route::post('/transaction', [TransactionController::class, 'store'])->name('transaction.store');
-    Route::get('/transaction/{id}/invoice', [TransactionController::class, 'invoice'])->name('transaction.invoice');
+
+    Route::prefix('transaction')->name('transaction.')->group(function () {
+        Route::get('/', [TransactionController::class, 'index'])->name('index');
+        Route::post('/', [TransactionController::class, 'store'])->name('store');
+        Route::get('/{id}', [TransactionController::class, 'show'])->name('show');
+        Route::get('/{id}/invoice', [TransactionController::class, 'invoice'])->name('invoice');
+    });
 });
 
 
@@ -63,6 +68,13 @@ Route::middleware(['auth', 'CekCategory:1'])->prefix('admin')->name('admin.')->g
         Route::post('/', [ProductController::class, 'store'])->name('store');
         Route::put('/{id}', [ProductController::class, 'update'])->name('update');
         Route::delete('/{id}', [ProductController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('transaction')->name('transaction.')->group(function () {
+        Route::get('/', [AdminTransactionController::class, 'index'])->name('index');
+        Route::get('/{id}', [AdminTransactionController::class, 'show'])->name('show');
+        Route::put('/{id}', [AdminTransactionController::class, 'update'])->name('update');
+        // Route::delete('/{id}', [ProductController::class, 'destroy'])->name('destroy');
     });
 });
 

@@ -12,13 +12,9 @@ interface Props {
 export default function Index({ transactions }: Props) {
   return (
     <>
-      <Head title="Transaksi">
-        <link rel="preconnect" href="https://fonts.bunny.net" />
-        <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
-      </Head>
+      <Head title="Transaksi" />
       <Navbar />
-      <div className="flex min-h-screen flex-col items-center bg-[#222222] p-6 pt-20 lg:justify-center lg:p-8 dark:bg-[#0c0c0c]">
-        {/* CARD WRAPPER DENGAN BG PUTIH */}
+      <div className="flex min-h-screen flex-col items-center bg-[#222222] p-6 pt-20 text-[#ffffff] lg:justify-center lg:p-8">
         <div className="w-full max-w-5xl bg-white shadow-xl rounded-2xl mt-20 p-4">
           <DataTableCustom data={transactions} columns={columns} />
         </div>

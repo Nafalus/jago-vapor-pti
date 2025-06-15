@@ -72,7 +72,6 @@ export function DataTableCustom<TData, TValue>({
         isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     }
 
-    // Styling
     const cardBgClass = isDark ? "bg-[#18181b]" : "bg-white";
     const thBgClass = "bg-gray-100";
     const tdBgClass = "bg-gray-100";
@@ -295,7 +294,13 @@ function DebouncedInput<T extends string | number>({
                 placeholder="Filter..."
                 value={value}
                 onChange={(e) => setValue(e.target.value as T)}
-                className={`max-w-sm pl-8 bg-background ${className || ""}`}
+                className={`
+                    max-w-sm pl-8
+                    bg-white text-black
+                    dark:bg-neutral-900 dark:text-white
+                    border border-border
+                    ${className || ""}
+                `}
             />
             <SearchIcon
                 size={20}

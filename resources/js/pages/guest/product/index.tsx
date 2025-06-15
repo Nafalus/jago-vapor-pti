@@ -127,7 +127,6 @@ export default function Index({ products, categories, activeCategory, isGuest }:
                         )}
                     </div>
 
-                    {/* PAGINATION */}
                     <div className="flex justify-center mt-8">
                         {products.links.map((link, i) => (
                             <button

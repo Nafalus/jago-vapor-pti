@@ -4,9 +4,12 @@ namespace App\Http\Controllers\Guest;
 
 use App\Http\Controllers\Controller;
 use App\Models\CategoryProduct;
+use App\Models\Collaboration;
 use App\Models\Product;
+use App\Models\TransactionDetail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 
 class GuestController extends Controller
@@ -16,9 +19,37 @@ class GuestController extends Controller
      */
     public function index()
     {
-        $product = Product::select('id', 'image', 'name', 'category_id', 'stock', 'price', 'description', 'slug')->with('categoryProduct:id,name')->take(3)->get();
-        return Inertia::render('welcome', ['product' => $product]);
+        $topProductIds = TransactionDetail::select('product_id', DB::raw('SUM(quantity) as total_qty'))
+            ->groupBy('product_id')
+            ->orderByDesc('total_qty')
+            ->limit(3)
+            ->pluck('product_id')
+            ->toArray();
+        if (!empty($topProductIds)) {
+            $product = Product::whereIn('id', $topProductIds)
+                ->with('categoryProduct:id,name')
+                ->get(['id', 'image', 'name', 'category_id', 'stock', 'price', 'description', 'slug']);
+        } else {
+            $product = Product::with('categoryProduct:id,name')
+                ->latest()
+                ->take(3)
+                ->get(['id', 'image', 'name', 'category_id', 'stock', 'price', 'description', 'slug']);
+        }
+
+        $collaborations = Collaboration::select('name as alt', 'image')->get()
+            ->map(function ($item) {
+                return [
+                    'alt' => $item->alt,
+                    'src' => asset('storage/' . $item->image),
+                ];
+            });
+
+        return Inertia::render('welcome', [
+            'product' => $product,
+            'collaborations' => $collaborations,
+        ]);
     }
+
 
     /**
      * Show the form for creating a new resource.

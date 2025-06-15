@@ -48,8 +48,7 @@ class TransactionController extends Controller
         $cartIds = $request->input('cart_ids', []);
         $address = $request->input('address');
         $notes   = $request->input('notes');
-
-        // Validasi minimal field
+        
         if (!$cartIds || !$address) {
             return response()->json([
                 'success' => false,
@@ -129,6 +128,18 @@ class TransactionController extends Controller
         $pdf = Pdf::loadView('invoices.transaction', compact('transaction'));
         return $pdf->download('invoice-' . $transaction->code . '.pdf');
     }
+
+    public function show($invoice)
+    {
+        $transaction = Transaction::with('details')
+            ->where('code', $invoice)
+            ->firstOrFail();
+
+        return Inertia::render('guest/transaction/show', [
+            'transaction' => $transaction,
+        ]);
+    }
+
 
     /**
      * Show the form for editing the specified resource.
