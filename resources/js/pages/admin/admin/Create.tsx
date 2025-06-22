@@ -147,7 +147,6 @@ const Create: React.FC = () => {
                     value={data.category_id?.toString() ?? ""}
                     onChange={(val) => setData("category_id", val)}
                     errors={errors.category_id}
-                // kamu bisa tambahkan className jika SelectOptionCustom mendukung dark mode juga
                 />
 
                 <div className="flex justify-end gap-3">

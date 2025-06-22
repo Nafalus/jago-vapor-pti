@@ -2,24 +2,10 @@ import { useState } from 'react';
 import { router, Head, Link } from '@inertiajs/react';
 import Navbar from '@/components/user/Navbar';
 import Footer from '@/components/user/Footer';
-import { Products, CategoryProduct } from '@/types';
+import { Products, CategoryProduct, PaginatedProducts } from '@/types';
 import { FormatRupiah } from '@arismun/format-rupiah';
-import ImageWithLoader from '@/components/ImageWithLoader'; // Loader gambar (lihat contoh sebelumnya)
-
-interface PaginatedProducts {
-    data: Products[];
-    current_page: number;
-    last_page: number;
-    per_page: number;
-    total: number;
-    next_page_url: string | null;
-    prev_page_url: string | null;
-    links: Array<{
-        url: string | null;
-        label: string;
-        active: boolean;
-    }>;
-}
+import ImageWithLoader from '@/components/ImageWithLoader';
+import { StarRating } from '@/components/StarRating';
 
 interface PageProps {
     products: PaginatedProducts;
@@ -93,37 +79,47 @@ export default function Index({ products, categories, activeCategory, isGuest }:
                         {products.data.length === 0 ? (
                             <p className="col-span-full text-center text-gray-400">Tidak ada produk ditemukan.</p>
                         ) : (
-                            products.data.map((product) => (
-                                <Link
-                                    key={product.id}
-                                    href={route('product.show', product.slug)}
-                                    className="block h-full"
-                                >
-                                    <div className="bg-white text-black p-3 rounded-xl shadow-md flex flex-col h-full min-h-[200px] transition hover:shadow-lg">
-                                        <div className="w-full h-32 sm:h-36 md:h-40 overflow-hidden rounded-lg flex items-center justify-center bg-gray-100">
-                                            <ImageWithLoader
-                                                src={product.image ? `/storage/${product.image}` : '/placeholder.png'}
-                                                alt={product.name}
-                                                className="transition hover:scale-105 duration-300"
-                                            />
-                                        </div>
-                                        <h3 className="mt-2 text-sm sm:text-base font-semibold line-clamp-1">{product.name}</h3>
-                                        <p className="text-xs sm:text-sm text-gray-600 line-clamp-2">{product.description}</p>
-                                        <p className="mt-auto pt-2 font-bold text-green-700">
-                                            <FormatRupiah value={product.price} />
-                                        </p>
+                            products.data.map((product) => {
+                                const rating = Number(product.reviews_avg_rating) || 0;
 
-                                        {!isGuest && (
-                                            <button
-                                                onClick={(e) => addToCart(product.id, e)}
-                                                className="mt-3 w-full py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition text-xs sm:text-sm"
-                                            >
-                                                Tambah ke Keranjang
-                                            </button>
-                                        )}
-                                    </div>
-                                </Link>
-                            ))
+                                return (
+                                    <Link
+                                        key={product.id}
+                                        href={route('product.show', product.slug)}
+                                        className="block h-full"
+                                    >
+                                        <div className="bg-white text-black p-3 rounded-xl shadow-md flex flex-col h-full min-h-[200px] transition hover:shadow-lg">
+                                            <div className="w-full h-32 sm:h-36 md:h-40 overflow-hidden rounded-lg flex items-center justify-center bg-gray-100">
+                                                <ImageWithLoader
+                                                    src={product.image ? `/storage/${product.image}` : '/placeholder.png'}
+                                                    alt={product.name}
+                                                    className="transition hover:scale-105 duration-300"
+                                                />
+                                            </div>
+                                            <h3 className="mt-2 text-sm sm:text-base font-semibold line-clamp-1">{product.name}</h3>
+                                            <div className="flex items-center gap-1 mt-1">
+                                                <StarRating value={rating} />
+                                                <span className="ml-2 text-sm text-gray-600">{rating.toFixed(1)}</span>
+                                            </div>
+                                            <div
+                                                className="text-xs sm:text-sm text-gray-600 line-clamp-2 rich-content"
+                                                dangerouslySetInnerHTML={{ __html: product.description }}
+                                            />
+                                            <p className="mt-auto pt-2 font-bold text-green-700">
+                                                <FormatRupiah value={product.price} />
+                                            </p>
+                                            {!isGuest && (
+                                                <button
+                                                    onClick={(e) => addToCart(product.id, e)}
+                                                    className="mt-3 w-full py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition text-xs sm:text-sm"
+                                                >
+                                                    Tambah ke Keranjang
+                                                </button>
+                                            )}
+                                        </div>
+                                    </Link>
+                                );
+                            })
                         )}
                     </div>
 
@@ -133,8 +129,8 @@ export default function Index({ products, categories, activeCategory, isGuest }:
                                 key={i}
                                 disabled={!link.url}
                                 className={`px-3 py-1 rounded mx-1 text-sm ${link.active
-                                        ? 'bg-green-600 text-white'
-                                        : 'bg-white text-black hover:bg-gray-200'
+                                    ? 'bg-green-600 text-white'
+                                    : 'bg-white text-black hover:bg-gray-200'
                                     } ${!link.url ? 'opacity-50 cursor-not-allowed' : ''}`}
                                 onClick={() => {
                                     if (link.url) {
@@ -150,7 +146,6 @@ export default function Index({ products, categories, activeCategory, isGuest }:
                     </div>
                 </main>
             </div>
-
             <Footer />
         </>
     );

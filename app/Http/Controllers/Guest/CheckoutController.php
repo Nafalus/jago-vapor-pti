@@ -43,6 +43,8 @@ class CheckoutController extends Controller
         return Inertia::render('guest/transaction/checkout', [
             'carts'    => $carts,
             'cart_ids' => $cartIds,
+            'csrf_token' => csrf_token(),
+            'flash' => session()->only(['success', 'error', 'invoice_filename']),
         ]);
     }
 

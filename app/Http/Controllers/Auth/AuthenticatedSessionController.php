@@ -26,6 +26,14 @@ class AuthenticatedSessionController extends Controller
         ]);
     }
 
+    public function createGoogle(Request $request): Response
+    {
+        return Inertia::render('auth/login-google', [
+            'canResetPassword' => Route::has('password.request'),
+            'status' => $request->session()->get('status'),
+        ]);
+    }
+
     /**
      * Handle an incoming authentication request.
      */
@@ -49,8 +57,6 @@ class AuthenticatedSessionController extends Controller
                 case 1:
                     return redirect()->intended(route('admin.dashboard'))->with('success', 'Login Berhasil');
                 case 2:
-                    return redirect()->intended(route('admin.dashboard'))->with('success', 'Login Berhasil');
-                case 3:
                     return redirect()->intended(route('home'))->with('success', 'Login Berhasil');
                 default:
                     Auth::logout();

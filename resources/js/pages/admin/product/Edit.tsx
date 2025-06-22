@@ -12,6 +12,8 @@ import { PageProps, Products } from "@/types";
 import { router, useForm, usePage } from "@inertiajs/react";
 import { DoorOpen, Pen, PenBoxIcon, PiIcon } from "lucide-react";
 import { useEffect, useState } from "react";
+import ReactQuill from "react-quill";
+import "react-quill/dist/quill.snow.css";
 
 interface EditProps {
     product: Products;
@@ -158,22 +160,22 @@ const Edit = ({ product }: EditProps) => {
                                     <PenBoxIcon className="size-5 text-gray-600 dark:text-gray-300 absolute z-10 top-2.5 left-2.5" />
                                 </InputTextLabelEdit>
 
-                                <InputTextLabelEdit
-                                    labelFor="description"
-                                    labelText="Deskripsi Produk"
-                                    inputId="description"
-                                    errors={errors?.description ?? ""}
-                                    inputProps={{
-                                        name: "description",
-                                        value: data.description,
-                                        type: "textarea",
-                                        placeholder: "Masukkan deskripsi produk",
-                                        onChange: (e) => setData({ ...data, description: e.target.value }),
-                                        className: "pl-10 bg-background dark:bg-[#23272f] text-gray-900 dark:text-white"
-                                    }}
-                                >
-                                    <PiIcon className="size-5 text-gray-600 dark:text-gray-300 absolute z-10 top-2.5 left-2.5" />
-                                </InputTextLabelEdit>
+                                <div className="flex flex-col gap-2 mb-2">
+                                    <label htmlFor="description" className="font-semibold text-gray-700">
+                                        Deskripsi Produk <span className="text-red-500">*</span>
+                                    </label>
+                                    <ReactQuill
+                                        id="description"
+                                        theme="snow"
+                                        value={data.description}
+                                        onChange={val => setData({ ...data, description: val })}
+                                        className={errors?.description ? "border-red-500" : ""}
+                                        style={{ minHeight: 120, marginBottom: 8 }}
+                                    />
+                                    {errors?.description && (
+                                        <span className="text-red-600 text-sm">{errors.description}</span>
+                                    )}
+                                </div>
 
                                 <InputTextLabelEdit
                                     labelFor="stock"

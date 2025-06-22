@@ -7,6 +7,8 @@ import InputError from "@/components/InputError";
 import SelectOptionCustom from "@/components/SelectOptionCustom";
 import { PageProps } from "@/types";
 import Spinner from "@/components/Spinner";
+import ReactQuill from 'react-quill';
+import 'react-quill/dist/quill.snow.css';
 
 const Create: React.FC = () => {
     const { categoriesProduct } = usePage<PageProps>().props;
@@ -120,23 +122,20 @@ const Create: React.FC = () => {
                     <MenuSquareIcon className="size-5 text-gray-600 dark:text-gray-300 absolute top-2.5 left-2.5" />
                 </InputTextLabel>
 
-                <InputTextLabel
-                    variant="wajib"
-                    labelFor="description"
-                    labelText="Deskripsi Produk"
-                   error={errors && errors.description ? errors.description : ""}
-                    inputId="description"
-                    inputProps={{
-                        value: data.description,
-                        name: "description",
-                        type: "text",
-                        placeholder: "Masukkan deskripsi",
-                        onChange: (e) => setData("description", e.target.value),
-                        className: "pl-10 bg-background dark:bg-[#23272f] text-gray-900 dark:text-white",
-                    }}
-                >
-                    <MenuSquareIcon className="size-5 text-gray-600 dark:text-gray-300 absolute top-2.5 left-2.5" />
-                </InputTextLabel>
+                <div className="flex flex-col gap-2 mb-5">
+                    <label htmlFor="description" className="text-sm font-medium">
+                        Deskripsi Produk <span className="text-red-500">*</span>
+                    </label>
+                    <ReactQuill
+                        id="description"
+                        theme="snow"
+                        value={data.description}
+                        onChange={(val) => setData("description", val)}
+                        className={errors.description ? "border-red-500" : ""}
+                        style={{ minHeight: 120, marginBottom: 24 }}
+                    />
+                    {errors.description && <InputError message={errors.description} />}
+                </div>
 
                 <SelectOptionCustom
                     labelName="Kategori Produk"

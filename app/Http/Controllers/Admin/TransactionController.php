@@ -48,6 +48,11 @@ class TransactionController extends Controller
             ->where('code', $invoice)
             ->firstOrFail();
 
+        if (!$transaction->is_read) {
+            $transaction->is_read = true;
+            $transaction->save();
+        }
+
         return Inertia::render('admin/transaction/show', [
             'transaction' => $transaction,
         ]);

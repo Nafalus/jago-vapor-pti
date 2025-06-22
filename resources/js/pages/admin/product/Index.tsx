@@ -13,7 +13,6 @@ interface Props {
 }
 
 const Index = ({ product }: Props) => {
-    console.log(product)
     const [defaultValueTabs, setDefaultValueTabs] = useState(() => {
         return localStorage.getItem("defaultProduct") || "addProduct";
     });

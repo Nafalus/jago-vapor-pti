@@ -86,11 +86,11 @@
     <table class="header" style="border-bottom: 2px solid #0d47a1; padding-bottom: 5px">
         <tr>
             <td>
-                <img src="{{ public_path('images/logo stai.png') }}" height="40" alt="LOGO">
+                <img src="{{ public_path('Logo/vapor3.png') }}" height="40" alt="LOGO">
             </td>
             <td>
                 <h2 style="font-size: 12px">NOTA TRANSAKSI PEMBAYARAN</h2>
-                <small>STAI Taswirul Afkar</small>
+                <small>Jago Vapor</small>
             </td>
             <td class="right">
                 <strong style="color: #0d47a1">No. Nota: {{ $transaction->code }}</strong><br>

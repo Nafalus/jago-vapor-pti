@@ -174,8 +174,6 @@ const Navbar = () => {
                                 <DropdownMenuContent className="w-56 mt-2 bg-[#1f1f1f] text-white border border-gray-700 shadow-lg z-[9999]">
                                     <DropdownMenuLabel>My Account</DropdownMenuLabel>
                                     <DropdownMenuSeparator />
-                                    
-                                    <DropdownMenuSeparator />
                                     <DropdownMenuGroup>
                                         <DropdownMenuItem asChild>
                                             <Link className="block w-full" method="post" href={route('logout')} as="button" onClick={handleLogout}>

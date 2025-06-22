@@ -23,22 +23,13 @@ class AdminSeeder extends Seeder
             'category_id' => 1,
         ]);
 
-        // Pegawai
-        User::create([
-            'name' => 'Pegawai',
-            'username' => 'pegawai',
-            'email' => 'pegawai@gmail.com',
-            'password' => Hash::make('123'),
-            'category_id' => 2,
-        ]);
-
         // Pelanggan
         User::create([
             'name' => 'Pelanggan',
             'username' => 'pelanggan',
             'email' => 'pelanggan@gmail.com',
             'password' => Hash::make('123'),
-            'category_id' => 3,
+            'category_id' => 2,
             'image' => 'default.png',
             'phone' => '081234567890',
             'address' => 'Jl. Contoh No. 123, Indonesia',

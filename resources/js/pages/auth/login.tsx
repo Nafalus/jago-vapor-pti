@@ -30,7 +30,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
 
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
-        post(route('login'), {
+        post(route('login.store'), {
             onFinish: () => reset('password'),
         });
     };
@@ -86,13 +86,6 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                         {processing && <LoaderCircle className="h-4 w-4 animate-spin" />}
                         Masuk
                     </Button>
-                </div>
-
-                <div className="text-muted-foreground text-center text-sm">
-                    Belum punya akun?{' '}
-                    <TextLink href={route('register')} tabIndex={5}>
-                        Daftar sekarang
-                    </TextLink>
                 </div>
             </form>
 

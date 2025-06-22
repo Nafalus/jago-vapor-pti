@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\CategoryProduct;
 use App\Models\Collaboration;
 use App\Models\Product;
+use App\Models\ProductReview;
 use App\Models\TransactionDetail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -75,6 +76,7 @@ class GuestController extends Controller
         $categorySlug = $request->get('category');
 
         $products = Product::with('categoryProduct')
+            ->withAvg('reviews', 'rating')
             ->when($categorySlug, function ($query) use ($categorySlug) {
                 $query->whereHas('categoryProduct', function ($q) use ($categorySlug) {
                     $q->where('slug', $categorySlug);
@@ -93,20 +95,29 @@ class GuestController extends Controller
         ]);
     }
 
-
     /**
      * Display the specified resource.
      */
     public function show($slug)
     {
-        // dd($slug);
-        $product = Product::where('slug', $slug)->firstOrFail();
+        $product = Product::with('categoryProduct')->where('slug', $slug)->firstOrFail();
+
+        $reviews = ProductReview::with('media', 'user')
+            ->where('product_id', $product->id)
+            ->latest()
+            ->paginate(5);
+
+        $avgRating = (float) ProductReview::where('product_id', $product->id)->avg('rating') ?? 0;
+        $reviewsCount = ProductReview::where('product_id', $product->id)->count();
 
         return Inertia::render('guest/product/show', [
             'product' => $product,
-            'isGuest' => !Auth::check(),
+            'reviews' => $reviews,
+            'avgRating' => $avgRating,
+            'reviewsCount' => $reviewsCount,
         ]);
     }
+
 
     /**
      * Show the form for editing the specified resource.

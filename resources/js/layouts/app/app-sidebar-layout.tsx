@@ -11,7 +11,7 @@ import { toast } from 'react-toastify';
 export default function AppSidebarLayout({ children, breadcrumbs = [] }: PropsWithChildren<{ breadcrumbs?: BreadcrumbItem[] }>) {
     const { flash } = usePage<PageProps>().props;
     useEffect(() => {
-        if (flash && flash?.error) {
+        if (flash?.error) {
             toast.error(flash.error, {
                 position: "top-right",
                 autoClose: 5000,
@@ -22,7 +22,7 @@ export default function AppSidebarLayout({ children, breadcrumbs = [] }: PropsWi
                 progress: undefined,
                 theme: "dark",
             });
-        } else if (flash && flash?.success) {
+        } else if (flash?.success) {
             toast.success(flash.success, {
                 position: "top-right",
                 autoClose: 5000,
@@ -39,8 +39,8 @@ export default function AppSidebarLayout({ children, breadcrumbs = [] }: PropsWi
         <AppShell variant="sidebar">
             <AppSidebar />
             <AppContent variant="sidebar">
-            {flash?.success && <Toastify />}
-            {flash?.error && <Toastify />}
+                {flash?.success && <Toastify />}
+                {flash?.error && <Toastify />}
                 <AppSidebarHeader breadcrumbs={breadcrumbs} />
                 {children}
             </AppContent>
