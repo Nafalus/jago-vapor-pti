@@ -9,10 +9,9 @@ import { AdminUser, CategoryAdmin } from '@/types'
 
 interface Props {
     admins: AdminUser[];
-    categories: CategoryAdmin[];
 }
 
-const Index = ({ admins, categories }: Props) => {
+const Index = ({ admins }: Props) => {
     const [defaultValueTabs, setDefaultValueTabs] = useState(() => {
         return localStorage.getItem("defaultAdmin") || "tableAdmin";
     });
@@ -23,7 +22,7 @@ const Index = ({ admins, categories }: Props) => {
 
     return (
         <AppLayout>
-            <Head title="Laporan" />
+            <Head title="Admin" />
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <h1 className="text-3xl font-bold text-gray-800 mb-4">Admin</h1>
                 <Tabs defaultValue={defaultValueTabs} className="mt-6">

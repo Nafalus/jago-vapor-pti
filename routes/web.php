@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\CategoryAdminController;
 use App\Http\Controllers\Admin\CategoryProductController;
 use App\Http\Controllers\Admin\CollaborationController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\TransactionController as AdminTransactionController;
 use App\Http\Controllers\Auth\GoogleController;
@@ -22,9 +23,6 @@ Route::prefix('produk')->name('product.')->group(function () {
     Route::get('/{slug}', [GuestController::class, 'show'])->name('show');
 });
 
-Route::post('/product-reviews', [ProductReviewController::class, 'store'])->middleware('auth');
-
-
 Route::middleware('auth')->group(function () {
     Route::prefix('cart')->name('cart.')->group(function () {
         Route::get('/', [CartController::class, 'index'])->name('index');
@@ -33,6 +31,7 @@ Route::middleware('auth')->group(function () {
         Route::delete('/{id}', [CartController::class, 'destroy'])->name('destroy');
     });
 
+    Route::post('/product-reviews', [ProductReviewController::class, 'store'])->name('product.reviews');
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.page');
 
     Route::prefix('transaction')->name('transaction.')->group(function () {
@@ -44,9 +43,7 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware(['auth', 'CekCategory:1'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('dashboard', function () {
-        return Inertia::render('dashboard');
-    })->name('dashboard');
+    Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::prefix('category-admin')->name('category-admin.')->group(function () {
         Route::get('/', [CategoryAdminController::class, 'index'])->name('index');

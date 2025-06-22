@@ -25,7 +25,7 @@ const mainNavItems: NavItem[] = [
         icon: UserCircle,
         children: [
             {
-                title: 'Category Admin',
+                title: 'Kategori Admin',
                 href: '/admin/category-admin',
                 icon: BadgeCheck,
             },
@@ -38,16 +38,16 @@ const mainNavItems: NavItem[] = [
         href: ''
     },
     {
-        title: 'Product',
+        title: 'Produk',
         icon: Box,
         children: [
             {
-                title: 'Category Product',
+                title: 'Kategori Produk',
                 href: '/admin/category-product',
                 icon: Tags,
             },
             {
-                title: 'Product',
+                title: 'Produk',
                 href: '/admin/product',
                 icon: Package,
             },
@@ -60,7 +60,7 @@ const mainNavItems: NavItem[] = [
         icon: CreditCard,
     },
     {
-        title: 'Collaboration',
+        title: 'Mitra',
         href: '/admin/collaboration',
         icon: Handshake,
     }
@@ -74,7 +74,7 @@ export function AppSidebar() {
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" asChild>
-                            <Link href="/dashboard" prefetch>
+                            <Link href="/admin/dashboard" prefetch>
                                 <AppLogo />
                             </Link>
                         </SidebarMenuButton>

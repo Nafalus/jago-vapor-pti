@@ -23,9 +23,9 @@ const Index = ({ categories }: Props) => {
 
     return (
         <AppLayout>
-            <Head title="Laporan" />
+            <Head title="Kategori Admin" />
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
-                <h1 className="text-3xl font-bold text-gray-800 mb-4">Category Admin</h1>
+                <h1 className="text-3xl font-bold text-gray-800 mb-4">Kategori Admin</h1>
                 <Tabs defaultValue={defaultValueTabs} className="mt-6">
                     <TabsList>
                         <TabsTrigger
