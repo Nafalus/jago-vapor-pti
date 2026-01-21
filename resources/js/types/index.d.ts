@@ -141,6 +141,7 @@ export interface Transaction {
     updated_at: string;
     deleted_at: string | null;
     details: TransactionDetail[];
+    completed_at?: string;
     user: User;
 }
 
